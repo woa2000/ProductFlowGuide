@@ -302,6 +302,7 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id, 
+      avatar: insertUser.avatar || null,
       createdAt: new Date() 
     };
     this.users.set(id, user);
@@ -349,6 +350,9 @@ export class MemStorage implements IStorage {
     const account: Account = {
       ...insertAccount,
       id,
+      status: insertAccount.status || "active",
+      description: insertAccount.description || null,
+      website: insertAccount.website || null,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -410,6 +414,10 @@ export class MemStorage implements IStorage {
     const contact: Contact = {
       ...insertContact,
       id,
+      phone: insertContact.phone || null,
+      linkedin: insertContact.linkedin || null,
+      department: insertContact.department || null,
+      seniority: insertContact.seniority || null,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -483,6 +491,11 @@ export class MemStorage implements IStorage {
     const signal: Signal = {
       ...insertSignal,
       id,
+      contactId: insertSignal.contactId || null,
+      accountId: insertSignal.accountId || null,
+      priority: insertSignal.priority || "medium",
+      isProcessed: insertSignal.isProcessed || false,
+      metadata: insertSignal.metadata || null,
       createdAt: new Date(),
     };
     this.signals.set(id, signal);
@@ -540,6 +553,11 @@ export class MemStorage implements IStorage {
     const event: Event = {
       ...insertEvent,
       id,
+      status: insertEvent.status || "draft",
+      description: insertEvent.description || null,
+      location: insertEvent.location || null,
+      startDate: insertEvent.startDate || null,
+      endDate: insertEvent.endDate || null,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -579,6 +597,9 @@ export class MemStorage implements IStorage {
     const invitation: EventInvitation = {
       ...insertInvitation,
       id,
+      status: insertInvitation.status || "pending",
+      matchScore: insertInvitation.matchScore || null,
+      respondedAt: insertInvitation.respondedAt || null,
       invitedAt: new Date(),
     };
     this.eventInvitations.set(id, invitation);
@@ -608,6 +629,9 @@ export class MemStorage implements IStorage {
     const template: Template = {
       ...insertTemplate,
       id,
+      subject: insertTemplate.subject || null,
+      variables: insertTemplate.variables || [],
+      isActive: insertTemplate.isActive !== undefined ? insertTemplate.isActive : true,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -622,6 +646,7 @@ export class MemStorage implements IStorage {
     const updatedTemplate = {
       ...template,
       ...updateData,
+      variables: updateData.variables || template.variables,
       updatedAt: new Date(),
     };
     this.templates.set(id, updatedTemplate);
@@ -646,6 +671,9 @@ export class MemStorage implements IStorage {
     const sequence: AutomationSequence = {
       ...insertSequence,
       id,
+      description: insertSequence.description || null,
+      steps: insertSequence.steps || [],
+      isActive: insertSequence.isActive !== undefined ? insertSequence.isActive : true,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -660,6 +688,7 @@ export class MemStorage implements IStorage {
     const updatedSequence = {
       ...sequence,
       ...updateData,
+      steps: updateData.steps || sequence.steps,
       updatedAt: new Date(),
     };
     this.automationSequences.set(id, updatedSequence);
@@ -694,6 +723,13 @@ export class MemStorage implements IStorage {
     const request: EnrichmentRequest = {
       ...insertRequest,
       id,
+      contactId: insertRequest.contactId || null,
+      accountId: insertRequest.accountId || null,
+      status: insertRequest.status || "pending",
+      originalData: insertRequest.originalData || null,
+      enrichedData: insertRequest.enrichedData || null,
+      cost: insertRequest.cost || null,
+      completedAt: insertRequest.completedAt || null,
       requestedAt: new Date(),
     };
     this.enrichmentRequests.set(id, request);

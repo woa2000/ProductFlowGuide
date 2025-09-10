@@ -191,7 +191,7 @@ export default function Dashboard() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>Sinais Recentes</CardTitle>
-              <Button variant="link" size="sm">Ver todos</Button>
+              <Button variant="ghost" size="sm">Ver todos</Button>
             </div>
           </CardHeader>
           <CardContent>
@@ -220,7 +220,7 @@ export default function Dashboard() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>Performance de Eventos</CardTitle>
-              <Button variant="link" size="sm">Detalhes</Button>
+              <Button variant="ghost" size="sm">Detalhes</Button>
             </div>
           </CardHeader>
           <CardContent>
