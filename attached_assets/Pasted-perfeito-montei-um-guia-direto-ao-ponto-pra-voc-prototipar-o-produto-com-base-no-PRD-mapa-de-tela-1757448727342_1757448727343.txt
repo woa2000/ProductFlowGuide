@@ -1,0 +1,172 @@
+perfeito! montei um guia direto-ao-ponto pra você prototipar o produto com base no PRD (mapa de telas, fluxos, componentes, micro-interações e tokens de cor).&#x20;
+
+# 1) Paleta extraída da imagem (para o look & feel do protótipo)
+
+Usei a captura do Mercado Livre para puxar uma paleta base. Deixei a tabela interativa com os hex e sugestões de uso e um arquivo com os swatches.
+
+**Arquivo:** [Baixar a paleta (PNG)](sandbox:/mnt/data/ml_palette.png)
+**Principais tokens (proponho estes nomes):**
+
+* `--brand-yellow-600: #FFE900`
+* `--brand-yellow-500: #FEE600`
+* `--accent-blue-700: #38547E`
+* `--neutral-0: #FFFFFF`
+* `--neutral-100: #E8EBED`
+* `--accent-yellow-200: #FEF179`
+* `--accent-cream-200: #F5F0C4`
+* `--neutral-olive-300: #B7BD9E`
+
+**Diretrizes visuais rápidas**
+
+* Cabeçalhos/CTAs primários: amarelo `--brand-yellow-600` sobre texto escuro.
+* Superfícies/cartões: `--neutral-0` e `--neutral-100`.
+* Ícones/links secundários: `--accent-blue-700`.
+* Destaques (ex.: “cupom/etiqueta”): `--brand-yellow-500` / `--accent-yellow-200`.
+
+---
+
+# 2) Mapa de telas (MVP do protótipo)
+
+> Cobrem as áreas e requisitos chave: Contas/Contatos, Sinais & Enriquecimento, Eventos & Matching, Automações, Relatórios e LGPD.
+
+1. **Home / Dashboard**
+
+   * KPIs: ROI por evento, NPS, Engajamento de stakeholders, Tempo p/ D+1.
+   * “Ações rápidas”: Cadastrar Conta, Importar Sinais (CSV), Criar Evento.
+2. **Contas**
+
+   * Lista com filtros (ICP, porte, setor).
+   * Detalhe da conta: CNPJ, matriz/filial, potencial de mídia e **decisores**.
+   * Acesso à aba **Contatos** da conta.
+3. **Contatos**
+
+   * Lista com busca (nome, e-mail, celular, LinkedIn).
+   * **Deduplicação** (e-mail/celular/LinkedIn) com modal de merge.
+   * Detalhe do contato: papel na compra, consentimentos (LGPD), timeline.
+4. **Sinais & Movimentações**
+
+   * Upload CSV/API (mock) → lista de eventos (contratação, promoção, desligamento).
+   * Regras/gatilhos (mock): criar tarefa ou iniciar sequência.
+   * Timeline por contato.
+5. **Enriquecimento de Dados**
+
+   * Fila de pedidos a provedores (mock), resultado + **auditoria antes/depois**.
+6. **Eventos**
+
+   * CRUD: tipo/tema, ICP-alvo, capacidade, etapas de comunicação.
+   * **Matching**: ranking automático (score) e lista de convidados (RSVP).
+7. **Automações**
+
+   * Editor de **templates** (variáveis dinâmicas) e **sequências** multicanal (mock).
+   * **Centro de preferências** (opt-in/opt-out por canal e propósito).
+8. **Relatórios**
+
+   * Funil, cobertura, performance por evento, presença/RSVP e NPS.
+9. **Admin/LGPD**
+
+   * Perfis de acesso (mock), políticas e registro de consentimento.
+
+---
+
+# 3) Fluxos obrigatórios no protótipo (clicáveis)
+
+* **Cadastrar Conta → Adicionar Contato (decisor) → Deduplicação → Salvar.**
+* **Importar CSV de movimentações → Ver sinais na timeline → Disparar gatilho (mock).**
+* **Criar Evento → Definir ICP → Matching (ranking) → Montar lista convidada → Status RSVP.**
+* **Criar Template → Montar Sequência (drag-and-drop mock) → Simular envio (fake).**
+* **Abrir Centro de Preferências → Alterar opt-in (reflete no contato).**
+
+---
+
+# 4) Componentes (biblioteca para reuso)
+
+* **Topbar** com busca global, avatar e centro de preferências.
+* **Cards de KPI** (4 variações) — usar amarelo para KPI principal.
+* **Tabela** com: densidade confortável, sort, filtros, paginação e **empty state**.
+* **Form fields**: texto, máscara CNPJ, multi-select (ICP), radio (papel de compra).
+* **Chips/Badges**: prioridade (alta/média/essencial), status de enriquecimento, RSVP.
+* **Modal de deduplicação** com diff de campos.
+* **Editor de templates** (texto com placeholders) e **builder de sequência** (steps).
+* **Timeline** (sinais/movimentações) com marcadores e ícones.
+
+**Cores por estado (sugestão)**
+
+* Essencial/Alta: usar variações de `--accent-blue-700` (borda/ícone) + amarelo como foco.
+* RSVP: Pendente (cinza), Confirmado (amarelo sólido), Recusado (cinza escuro).
+
+---
+
+# 5) Layout & grids
+
+* **Desktop first**: largura 1440 px; grid 12 col / gutter 24.
+* **Listas**: 24 px padding; header “sticky”.
+* **Forms**: 2 colunas (md) → 1 coluna (sm).
+* **Acessibilidade**: contraste AA; foco visível (outline azul); rótulos + `help text`.
+
+---
+
+# 6) Conteúdo de exemplo (para protótipo)
+
+* **Contas (5)**: nome, CNPJ, setor, porte, potencial (A/B/C).
+* **Contatos (15)**: e-mail, celular, LinkedIn, papel (decisor/influenciador).
+* **Sinais (20)**: contratação/promoção/desligamento (datas e origem).
+* **Eventos (3)**: tipo, ICP, capacidade, etapas (convite → lembrete → pós-evento).
+* **Templates (2)** com variáveis: `{{nome}}`, `{{empresa}}`, `{{evento}}`, `{{data}}`.
+
+---
+
+# 7) Micro-interações
+
+* **Dedup**: ao salvar contato duplicado, modal com “Manter”, “Mesclar”, “Cancelar”.
+* **Matching**: clique no contato abre card lateral (fit score, motivos).
+* **Sequências**: reordenar steps por arrastar; visualizar “próximo envio em X”.
+* **Timeline**: hover mostra fonte + campo alterado (antes/depois).
+
+---
+
+# 8) Design tokens (CSS/Tailwind) — cole no arquivo de estilos do protótipo
+
+```css
+:root{
+  --brand-yellow-600:#FFE900;
+  --brand-yellow-500:#FEE600;
+  --accent-blue-700:#38547E;
+  --neutral-0:#FFFFFF;
+  --neutral-100:#E8EBED;
+  --accent-yellow-200:#FEF179;
+  --accent-cream-200:#F5F0C4;
+  --neutral-olive-300:#B7BD9E;
+  --radius-lg:16px;
+  --shadow-md:0 8px 15px rgba(0,0,0,.07);
+}
+```
+
+---
+
+# 9) Estrutura do arquivo no Figma
+
+* **Página 0 – Tokens & Estilos**: cores, tipografia, espaçamentos.
+* **Página 1 – Componentes**: botões, inputs, chips, tabela, cards, modais, timeline.
+* **Página 2 – Templates**: List, Form, Detail, Wizard (evento), Dashboard.
+* **Página 3 – Fluxos**: os 5 fluxos clicáveis (seção 3).
+
+---
+
+# 10) Roteiro de testes (rápido)
+
+Tarefas: (a) criar contato deduplicado; (b) importar sinais e ver timeline; (c) criar evento e montar lista; (d) montar sequência; (e) mudar preferências LGPD.
+**Métricas**: sucesso de tarefa, tempo, cliques, erros percebidos, NPS do protótipo.
+
+---
+
+# 11) Plano de execução (curto)
+
+1. **Tokens & grid (0,5 d)** — aplicar paleta e estilos.
+2. **Componentes (1 d)** — tabela, form, chips, modais, timeline.
+3. **Templates de tela (1 d)** — listas, detalhes, editor, wizard.
+4. **Fluxos & prototipagem (1 d)** — hotspots e transições.
+5. **Review & teste (0,5 d)** — ajustes de copy e contraste.
+
+---
+
+se quiser, já deixo um arquivo base com os tokens e screens-modelo seguindo esse guia. quer que eu gere também uma versão com texto e ícones de exemplo nas telas?
