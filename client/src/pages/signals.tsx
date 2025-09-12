@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { Plus, Search, Signal, UserPlus, TrendingUp, UserX, Upload, FileText, Filter } from "lucide-react";
+import { Plus, Search, Signal, UserPlus, TrendingUp, UserX, Upload, FileText, Filter, Play, Pause } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 import { TimelineItem } from "@/components/timeline-item";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { useSignalSimulation } from "@/hooks/use-signal-simulation";
 
 export default function Signals() {
   const [selectedType, setSelectedType] = useState<string>("all");
@@ -25,6 +26,21 @@ export default function Signals() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
   const { toast } = useToast();
+
+  // Signal simulation hook
+  const { 
+    isActive: isRunning, 
+    isStarting, 
+    isStopping, 
+    toggleSimulation,
+    autoStartSimulation,
+    progress,
+    statusText,
+    signalsGenerated,
+    maxSignals
+  } = useSignalSimulation();
+  
+  const simulationLoading = isStarting || isStopping;
 
   const form = useForm<InsertSignal>({
     resolver: zodResolver(insertSignalSchema),
@@ -151,6 +167,7 @@ export default function Signals() {
       LinkedIn: "bg-blue-100 text-blue-800",
       API: "bg-purple-100 text-purple-800",
       Manual: "bg-gray-100 text-gray-800",
+      Simulação: "ml-yellow text-black",
     };
     return <Badge className={sourceMap[source as keyof typeof sourceMap] || "bg-gray-100 text-gray-800"}>{source}</Badge>;
   };
@@ -188,6 +205,35 @@ export default function Signals() {
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold text-foreground">Sinais & Movimentações</h2>
         <div className="flex space-x-2">
+          {/* Simulation Controls */}
+          <div className="flex items-center space-x-2 border border-border rounded-lg p-2">
+            <Badge variant="outline" className="text-xs">
+              {isRunning ? "Simulação Ativa" : "Simulação Parada"}
+            </Badge>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={toggleSimulation}
+              disabled={simulationLoading}
+              data-testid={isRunning ? "button-stop-simulation" : "button-start-simulation"}
+            >
+              {isRunning ? (
+                <>
+                  <Pause className="h-4 w-4 mr-1" />
+                  Parar
+                </>
+              ) : (
+                <>
+                  <Play className="h-4 w-4 mr-1" />
+                  Iniciar
+                </>
+              )}
+            </Button>
+            <Badge variant="secondary" className="text-xs">
+              {signalsGenerated}/{maxSignals} sinais
+            </Badge>
+          </div>
+
           <Dialog open={isImportModalOpen} onOpenChange={setIsImportModalOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" data-testid="button-import-csv">
@@ -404,7 +450,7 @@ export default function Signals() {
         <CardContent className="p-4">
           <div className="flex items-center space-x-4">
             <Select value={selectedType} onValueChange={setSelectedType}>
-              <SelectTrigger className="w-48" data-testid="select-filter-type">
+              <SelectTrigger className="w-64" data-testid="select-filter-type">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -441,6 +487,11 @@ export default function Signals() {
               <Badge variant="outline">
                 {signals?.filter(s => !s.isProcessed).length || 0} não processados
               </Badge>
+              {isRunning && (
+                <Badge className="ml-yellow text-black animate-pulse">
+                  Gerando sinais...
+                </Badge>
+              )}
             </div>
           </div>
         </CardHeader>
@@ -452,7 +503,7 @@ export default function Signals() {
               <p className="text-muted-foreground mb-4">
                 {selectedType !== "all" || selectedPriority !== "all"
                   ? "Tente ajustar os filtros para encontrar sinais."
-                  : "Comece importando sinais ou criando manualmente."}
+                  : "Comece importando sinais, criando manualmente ou ativando a simulação em tempo real."}
               </p>
               <div className="flex justify-center space-x-2">
                 <Button
@@ -470,6 +521,15 @@ export default function Signals() {
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   Criar Sinal
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={autoStartSimulation}
+                  disabled={simulationLoading}
+                  data-testid="button-start-simulation-empty"
+                >
+                  <Play className="h-4 w-4 mr-2" />
+                  Iniciar Simulação
                 </Button>
               </div>
             </div>
@@ -505,7 +565,7 @@ export default function Signals() {
                           {signal.account && (
                             <span>🏢 {signal.account.name}</span>
                           )}
-                          <span>⏰ {formatSignalTime(signal.createdAt)}</span>
+                          <span>⏰ {formatSignalTime(signal.createdAt.toString())}</span>
                         </div>
                       </div>
                     </div>

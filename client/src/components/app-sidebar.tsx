@@ -32,11 +32,11 @@ const items = [
     url: "/signals",
     icon: Signal,
   },
-  {
-    title: "Enriquecimento",
-    url: "/enrichment",
-    icon: Database,
-  },
+  // {
+  //   title: "Enriquecimento",
+  //   url: "/enrichment",
+  //   icon: Database,
+  // },
   {
     title: "Eventos",
     url: "/events",
@@ -65,8 +65,8 @@ export function AppSidebar() {
   return (
     <Sidebar>
       <div className="p-6 border-b border-sidebar-border">
-        <h1 className="text-xl font-bold text-sidebar-foreground">ABM Platform</h1>
-        <p className="text-sm text-muted-foreground">Account-Based Marketing</p>
+        <h1 className="text-xl font-bold text-sidebar-foreground">Mercado ADS B2B</h1>
+        <p className="text-sm text-muted-foreground">Gestão de Eventos e Sinais</p>
       </div>
       <SidebarContent>
         <SidebarGroup>

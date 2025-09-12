@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { Plus, Search, Building2, Eye, Edit, Trash2, Filter } from "lucide-react";
+import { Plus, Search, Building2, Eye, Edit, Trash2, Filter, BarChart3 } from "lucide-react";
+import { Link } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -430,6 +431,11 @@ export default function Accounts() {
                     <TableCell>{getStatusBadge(account.status)}</TableCell>
                     <TableCell>
                       <div className="flex items-center space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Link href={`/accounts/${account.id}/crm`}>
+                          <Button variant="ghost" size="icon" className="h-8 w-8" data-testid={`button-crm-${account.id}`}>
+                            <BarChart3 className="h-4 w-4" />
+                          </Button>
+                        </Link>
                         <Button variant="ghost" size="icon" className="h-8 w-8" data-testid={`button-view-${account.id}`}>
                           <Eye className="h-4 w-4" />
                         </Button>

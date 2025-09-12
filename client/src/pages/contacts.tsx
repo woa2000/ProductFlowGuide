@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { Plus, Search, Users, Eye, Edit, Trash2, UserPlus, Building2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,7 @@ export default function Contacts() {
   const [duplicateContact, setDuplicateContact] = useState<Contact | null>(null);
   const [newContactData, setNewContactData] = useState<Partial<Contact>>({});
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
 
   const form = useForm<InsertContact>({
     resolver: zodResolver(insertContactSchema),
@@ -455,7 +457,13 @@ export default function Contacts() {
                     <TableCell>{getLgpdStatus(contact.lgpdConsent)}</TableCell>
                     <TableCell>
                       <div className="flex items-center space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Button variant="ghost" size="icon" className="h-8 w-8" data-testid={`button-view-${contact.id}`}>
+                        <Button 
+                          variant="ghost" 
+                          size="icon" 
+                          className="h-8 w-8" 
+                          onClick={() => setLocation(`/contacts/${contact.id}`)}
+                          data-testid={`button-view-${contact.id}`}
+                        >
                           <Eye className="h-4 w-4" />
                         </Button>
                         <Button variant="ghost" size="icon" className="h-8 w-8" data-testid={`button-edit-${contact.id}`}>

@@ -8,11 +8,13 @@ import { AppSidebar } from "@/components/app-sidebar";
 import Dashboard from "@/pages/dashboard";
 import Accounts from "@/pages/accounts";
 import Contacts from "@/pages/contacts";
+import ContactDetails from "./pages/contact-details";
 import Signals from "@/pages/signals";
 import Events from "@/pages/events";
 import Automations from "@/pages/automations";
 import Reports from "@/pages/reports";
 import LGPD from "@/pages/lgpd";
+import CRM from "@/pages/crm";
 import NotFound from "@/pages/not-found";
 import { Search, Bell, Settings, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,7 +28,9 @@ function Router() {
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/accounts" component={Accounts} />
+      <Route path="/accounts/:id/crm" component={CRM} />
       <Route path="/contacts" component={Contacts} />
+      <Route path="/contacts/:id" component={ContactDetails} />
       <Route path="/signals" component={Signals} />
       <Route path="/events" component={Events} />
       <Route path="/automations" component={Automations} />
@@ -83,14 +87,14 @@ function App() {
                   </Button>
                   <div className="flex items-center space-x-2">
                     <Avatar>
-                      <AvatarImage src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32" />
-                      <AvatarFallback>JS</AvatarFallback>
+                      <AvatarImage src="/images/murilo.jpeg" />
+                      <AvatarFallback>MS</AvatarFallback>
                     </Avatar>
-                    <span className="text-sm font-medium">João Silva</span>
+                    <span className="text-sm font-medium">Murilo Marchi</span>
                   </div>
                 </div>
               </header>
-              <main className="flex-1 overflow-hidden">
+              <main className="flex-1 overflow-auto">
                 <Router />
               </main>
             </div>

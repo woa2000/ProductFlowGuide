@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Account, type InsertAccount, type Contact, type InsertContact, type ContactWithAccount, type Signal, type InsertSignal, type SignalWithDetails, type Event, type InsertEvent, type EventInvitation, type InsertEventInvitation, type Template, type InsertTemplate, type AutomationSequence, type InsertAutomationSequence, type EnrichmentRequest, type InsertEnrichmentRequest, type AccountWithContacts, type EventWithInvitations } from "@shared/schema";
+import { type User, type InsertUser, type Account, type InsertAccount, type Contact, type InsertContact, type ContactWithAccount, type Signal, type InsertSignal, type SignalWithDetails, type Event, type InsertEvent, type EventInvitation, type InsertEventInvitation, type Template, type InsertTemplate, type AutomationSequence, type InsertAutomationSequence, type EnrichmentRequest, type InsertEnrichmentRequest, type AccountWithContacts, type EventWithInvitations, type News, type InsertNews, type Media, type InsertMedia, type Communication, type InsertCommunication, type ContactDetails } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // Storage interface
@@ -19,6 +19,7 @@ export interface IStorage {
   // Contacts
   getContacts(accountId?: string, search?: string): Promise<ContactWithAccount[]>;
   getContact(id: string): Promise<ContactWithAccount | undefined>;
+  getContactDetails(id: string): Promise<ContactDetails | undefined>;
   createContact(contact: InsertContact): Promise<Contact>;
   updateContact(id: string, contact: Partial<InsertContact>): Promise<Contact>;
   deleteContact(id: string): Promise<boolean>;
@@ -43,6 +44,8 @@ export interface IStorage {
   getEventInvitations(eventId: string): Promise<(EventInvitation & { contact: Contact })[]>;
   createEventInvitation(invitation: InsertEventInvitation): Promise<EventInvitation>;
   updateEventInvitation(id: string, invitation: Partial<InsertEventInvitation>): Promise<EventInvitation>;
+  calculateMatchingScore(eventId: string, contactId: string): Promise<number>;
+  getMatchingContacts(eventId: string, minScore?: number): Promise<(Contact & { account: Account; matchScore: number })[]>;
 
   // Templates
   getTemplates(): Promise<Template[]>;
@@ -62,6 +65,27 @@ export interface IStorage {
   getEnrichmentRequests(filters?: { status?: string; contactId?: string; accountId?: string }): Promise<EnrichmentRequest[]>;
   createEnrichmentRequest(request: InsertEnrichmentRequest): Promise<EnrichmentRequest>;
   updateEnrichmentRequest(id: string, request: Partial<InsertEnrichmentRequest>): Promise<EnrichmentRequest>;
+
+  // News
+  getNews(filters?: { accountId?: string; source?: string; type?: string }): Promise<News[]>;
+  getNewsItem(id: string): Promise<News | undefined>;
+  createNews(news: InsertNews): Promise<News>;
+  updateNews(id: string, news: Partial<InsertNews>): Promise<News>;
+  deleteNews(id: string): Promise<boolean>;
+
+  // Media
+  getMedia(filters?: { accountId?: string; type?: string; platform?: string }): Promise<Media[]>;
+  getMediaItem(id: string): Promise<Media | undefined>;
+  createMedia(media: InsertMedia): Promise<Media>;
+  updateMedia(id: string, media: Partial<InsertMedia>): Promise<Media>;
+  deleteMedia(id: string): Promise<boolean>;
+
+  // Communications
+  getCommunications(filters?: { accountId?: string; contactId?: string; type?: string; status?: string }): Promise<Communication[]>;
+  getCommunication(id: string): Promise<Communication | undefined>;
+  createCommunication(communication: InsertCommunication): Promise<Communication>;
+  updateCommunication(id: string, communication: Partial<InsertCommunication>): Promise<Communication>;
+  deleteCommunication(id: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -74,6 +98,9 @@ export class MemStorage implements IStorage {
   private templates: Map<string, Template> = new Map();
   private automationSequences: Map<string, AutomationSequence> = new Map();
   private enrichmentRequests: Map<string, EnrichmentRequest> = new Map();
+  private news: Map<string, News> = new Map();
+  private media: Map<string, Media> = new Map();
+  private communications: Map<string, Communication> = new Map();
 
   constructor() {
     this.seedData();
@@ -259,6 +286,235 @@ export class MemStorage implements IStorage {
 
     events.forEach(event => this.events.set(event.id, event));
 
+    // Create sample news
+    const news = [
+      {
+        id: randomUUID(),
+        accountId: accounts[0].id, // Tech Corp Brasil
+        title: "Tech Corp lança nova plataforma de IA para empresas",
+        content: "A Tech Corp Brasil anunciou hoje o lançamento de sua nova plataforma de inteligência artificial voltada para o mercado corporativo. A solução promete revolucionar processos internos das empresas.",
+        source: "external",
+        url: "https://exemplo.com/techcorp-ia",
+        publishedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), // 2 days ago
+        type: "press_release",
+        tags: ["inovação", "tecnologia", "IA"],
+        createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[0].id, // Tech Corp Brasil
+        title: "Tech Corp contrata 50 novos profissionais",
+        content: "Em expansão contínua, a Tech Corp anunciou a contratação de 50 novos profissionais para sua equipe de desenvolvimento.",
+        source: "internal",
+        url: null,
+        publishedAt: null,
+        type: "update",
+        tags: ["expansão", "recursos humanos"],
+        createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[1].id, // Inovare Ltd
+        title: "Inovare Ltd ganha prêmio de inovação",
+        content: "A Inovare Ltd foi premiada como a empresa mais inovadora do setor de serviços em 2024.",
+        source: "external",
+        url: "https://exemplo.com/inovare-premio",
+        publishedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+        type: "article",
+        tags: ["inovação", "prêmio", "reconhecimento"],
+        createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[2].id, // StartupXYZ
+        title: "StartupXYZ recebe investimento de R$ 5 milhões",
+        content: "A StartupXYZ anunciou hoje a captação de R$ 5 milhões em rodada de investimento série A.",
+        source: "external",
+        url: "https://exemplo.com/startupxyz-investimento",
+        publishedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+        type: "press_release",
+        tags: ["investimento", "fintech", "startup"],
+        createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+      },
+    ];
+
+    news.forEach(item => this.news.set(item.id, item));
+
+    // Create sample media
+    const media = [
+      {
+        id: randomUUID(),
+        accountId: accounts[0].id, // Tech Corp Brasil
+        title: "Lançamento da nova plataforma IA",
+        description: "Demonstração ao vivo da nova plataforma de IA durante evento corporativo",
+        type: "video",
+        url: "https://youtube.com/watch?v=example1",
+        thumbnailUrl: "https://img.youtube.com/vi/example1/maxresdefault.jpg",
+        platform: "youtube",
+        publishedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+        engagement: { likes: 1250, shares: 89, comments: 45 },
+        createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[0].id, // Tech Corp Brasil
+        title: "Tech Corp no LinkedIn",
+        description: "Post sobre nossa cultura de inovação e os valores da empresa",
+        type: "social_post",
+        url: "https://linkedin.com/posts/techcorp",
+        platform: "linkedin",
+        publishedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+        engagement: { likes: 89, shares: 23, comments: 12 },
+        createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[1].id, // Inovare Ltd
+        title: "Workshop de Inovação",
+        description: "Fotos do workshop de inovação realizado na semana passada",
+        type: "image",
+        url: "https://inovare.com/gallery/workshop-2024",
+        thumbnailUrl: null,
+        platform: "blog",
+        publishedAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000),
+        engagement: { likes: 67, shares: 15, comments: 8 },
+        createdAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[2].id, // StartupXYZ
+        title: "Apresentação do produto",
+        description: "Vídeo de apresentação do novo produto fintech",
+        type: "video",
+        url: "https://youtube.com/watch?v=startupxyz-demo",
+        thumbnailUrl: "https://img.youtube.com/vi/startupxyz-demo/maxresdefault.jpg",
+        platform: "youtube",
+        publishedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000),
+        engagement: { likes: 456, shares: 78, comments: 23 },
+        createdAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[1].id, // Inovare Ltd
+        title: "Relatório Anual 2024",
+        description: "Relatório completo das atividades e resultados de 2024",
+        type: "document",
+        url: "https://inovare.com/relatorios/anual-2024.pdf",
+        thumbnailUrl: null,
+        platform: "blog",
+        publishedAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000),
+        engagement: { likes: 34, shares: 12, comments: 5 },
+        createdAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000),
+      },
+    ];
+
+    media.forEach(item => this.media.set(item.id, item));
+
+    // Create sample communications
+    const communications = [
+      {
+        id: randomUUID(),
+        accountId: accounts[0].id,
+        contactId: contacts[0].id, // João Silva
+        type: "email",
+        direction: "outbound",
+        subject: "Proposta de Parceria Tech Corp",
+        content: "Olá João, gostaríamos de apresentar nossa proposta de parceria...",
+        status: "sent",
+        scheduledAt: null,
+        completedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+        metadata: { emailProvider: "gmail", priority: "high" },
+        createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[0].id,
+        contactId: contacts[1].id, // Marina Santos
+        type: "meeting",
+        direction: "outbound",
+        subject: "Reunião sobre implementação IA",
+        content: "Reunião realizada para discutir implementação da plataforma de IA",
+        status: "completed",
+        scheduledAt: null,
+        completedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+        metadata: { location: "Sala de Reuniões A", duration: 90, attendees: 4 },
+        createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[1].id,
+        contactId: contacts[2].id, // Carlos Lima
+        type: "call",
+        direction: "inbound",
+        subject: "Carlos retornou ligação",
+        content: "Carlos ligou interessado em nossos serviços de consultoria",
+        status: "completed",
+        scheduledAt: null,
+        completedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+        metadata: { duration: 15, phoneNumber: "+55 11 99999-8888" },
+        createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[0].id,
+        contactId: contacts[0].id, // João Silva
+        type: "linkedin_message",
+        direction: "outbound",
+        subject: "Conexão no LinkedIn",
+        content: "Mensagem enviada no LinkedIn sobre oportunidades de colaboração",
+        status: "sent",
+        scheduledAt: null,
+        completedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+        metadata: { linkedinUrl: "https://linkedin.com/in/joaosilva" },
+        createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[2].id,
+        contactId: null,
+        type: "email",
+        direction: "inbound",
+        subject: "Interesse em investimento",
+        content: "Email recebido da StartupXYZ demonstrando interesse em investimento",
+        status: "received",
+        scheduledAt: null,
+        completedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+        metadata: { emailFrom: "contato@startupxyz.com", attachments: 2 },
+        createdAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[1].id,
+        contactId: contacts[2].id, // Carlos Lima
+        type: "meeting",
+        direction: "outbound",
+        subject: "Apresentação de serviços",
+        content: null,
+        status: "scheduled",
+        scheduledAt: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000), // 2 days from now
+        completedAt: null,
+        metadata: { location: "Escritório Inovare", duration: 60, agenda: "Apresentação de serviços de consultoria" },
+        createdAt: new Date(Date.now() - 1 * 60 * 60 * 1000), // 1 hour ago
+        updatedAt: new Date(Date.now() - 1 * 60 * 60 * 1000),
+      },
+    ];
+
+    communications.forEach(item => this.communications.set(item.id, item));
+
     // Create sample templates
     const templates = [
       {
@@ -407,6 +663,40 @@ export class MemStorage implements IStorage {
     
     const account = this.accounts.get(contact.accountId);
     return { ...contact, account: account! };
+  }
+
+  async getContactDetails(id: string): Promise<ContactDetails | undefined> {
+    const contact = this.contacts.get(id);
+    if (!contact) return undefined;
+    
+    const account = this.accounts.get(contact.accountId);
+    if (!account) return undefined;
+
+    // Import mock data dynamically
+    const { getContactDetailsMock } = await import('./contact-details-mock');
+    const mockDetails = getContactDetailsMock(id);
+    
+    // Combine real contact data with mock detailed data
+    const contactDetails: ContactDetails = {
+      ...contact,
+      account,
+      careerHistory: mockDetails?.careerHistory || [],
+      education: mockDetails?.education || [],
+      currentJob: mockDetails?.currentJob || {
+        timeInCurrentRole: "N/A",
+        timeInCompany: "N/A", 
+        department: contact.department || "N/A"
+      },
+      socialActivity: mockDetails?.socialActivity || { linkedin: [] },
+      profile: mockDetails?.profile || {
+        bio: "Professional profile information not available.",
+        skills: [],
+        languages: ["Português"],
+        location: "Brasil"
+      }
+    };
+
+    return contactDetails;
   }
 
   async createContact(insertContact: InsertContact): Promise<Contact> {
@@ -739,10 +1029,266 @@ export class MemStorage implements IStorage {
   async updateEnrichmentRequest(id: string, updateData: Partial<InsertEnrichmentRequest>): Promise<EnrichmentRequest> {
     const request = this.enrichmentRequests.get(id);
     if (!request) throw new Error("Enrichment request not found");
-    
+
     const updatedRequest = { ...request, ...updateData };
     this.enrichmentRequests.set(id, updatedRequest);
     return updatedRequest;
+  }
+
+  // News
+  async getNews(filters?: { accountId?: string; source?: string; type?: string }): Promise<News[]> {
+    let news = Array.from(this.news.values());
+
+    if (filters?.accountId) {
+      news = news.filter(item => item.accountId === filters.accountId);
+    }
+
+    if (filters?.source) {
+      news = news.filter(item => item.source === filters.source);
+    }
+
+    if (filters?.type) {
+      news = news.filter(item => item.type === filters.type);
+    }
+
+    return news.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
+
+  async getNewsItem(id: string): Promise<News | undefined> {
+    return this.news.get(id);
+  }
+
+  async createNews(insertNews: InsertNews): Promise<News> {
+    const id = randomUUID();
+    const news: News = {
+      ...insertNews,
+      id,
+      content: insertNews.content || null,
+      url: insertNews.url || null,
+      publishedAt: insertNews.publishedAt || null,
+      tags: insertNews.tags || [],
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.news.set(id, news);
+    return news;
+  }
+
+  async updateNews(id: string, updateData: Partial<InsertNews>): Promise<News> {
+    const news = this.news.get(id);
+    if (!news) throw new Error("News not found");
+
+    const updatedNews = {
+      ...news,
+      ...updateData,
+      updatedAt: new Date(),
+    };
+    this.news.set(id, updatedNews);
+    return updatedNews;
+  }
+
+  async deleteNews(id: string): Promise<boolean> {
+    return this.news.delete(id);
+  }
+
+  // Media
+  async getMedia(filters?: { accountId?: string; type?: string; platform?: string }): Promise<Media[]> {
+    let media = Array.from(this.media.values());
+
+    if (filters?.accountId) {
+      media = media.filter(item => item.accountId === filters.accountId);
+    }
+
+    if (filters?.type) {
+      media = media.filter(item => item.type === filters.type);
+    }
+
+    if (filters?.platform) {
+      media = media.filter(item => item.platform === filters.platform);
+    }
+
+    return media.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
+
+  async getMediaItem(id: string): Promise<Media | undefined> {
+    return this.media.get(id);
+  }
+
+  async createMedia(insertMedia: InsertMedia): Promise<Media> {
+    const id = randomUUID();
+    const media: Media = {
+      ...insertMedia,
+      id,
+      description: insertMedia.description || null,
+      thumbnailUrl: insertMedia.thumbnailUrl || null,
+      publishedAt: insertMedia.publishedAt || null,
+      engagement: insertMedia.engagement || { likes: 0, shares: 0, comments: 0 },
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.media.set(id, media);
+    return media;
+  }
+
+  async updateMedia(id: string, updateData: Partial<InsertMedia>): Promise<Media> {
+    const media = this.media.get(id);
+    if (!media) throw new Error("Media not found");
+
+    const updatedMedia = {
+      ...media,
+      ...updateData,
+      updatedAt: new Date(),
+    };
+    this.media.set(id, updatedMedia);
+    return updatedMedia;
+  }
+
+  async deleteMedia(id: string): Promise<boolean> {
+    return this.media.delete(id);
+  }
+
+  // Communications
+  async getCommunications(filters?: { accountId?: string; contactId?: string; type?: string; status?: string }): Promise<Communication[]> {
+    let communications = Array.from(this.communications.values());
+
+    if (filters?.accountId) {
+      communications = communications.filter(item => item.accountId === filters.accountId);
+    }
+
+    if (filters?.contactId) {
+      communications = communications.filter(item => item.contactId === filters.contactId);
+    }
+
+    if (filters?.type) {
+      communications = communications.filter(item => item.type === filters.type);
+    }
+
+    if (filters?.status) {
+      communications = communications.filter(item => item.status === filters.status);
+    }
+
+    return communications.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
+
+  async getCommunication(id: string): Promise<Communication | undefined> {
+    return this.communications.get(id);
+  }
+
+  async createCommunication(insertCommunication: InsertCommunication): Promise<Communication> {
+    const id = randomUUID();
+    const communication: Communication = {
+      ...insertCommunication,
+      id,
+      accountId: insertCommunication.accountId || null,
+      contactId: insertCommunication.contactId || null,
+      subject: insertCommunication.subject || null,
+      content: insertCommunication.content || null,
+      scheduledAt: insertCommunication.scheduledAt || null,
+      completedAt: insertCommunication.completedAt || null,
+      metadata: insertCommunication.metadata || null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.communications.set(id, communication);
+    return communication;
+  }
+
+  async updateCommunication(id: string, updateData: Partial<InsertCommunication>): Promise<Communication> {
+    const communication = this.communications.get(id);
+    if (!communication) throw new Error("Communication not found");
+
+    const updatedCommunication = {
+      ...communication,
+      ...updateData,
+      updatedAt: new Date(),
+    };
+    this.communications.set(id, updatedCommunication);
+    return updatedCommunication;
+  }
+
+  async deleteCommunication(id: string): Promise<boolean> {
+    return this.communications.delete(id);
+  }
+
+  // Advanced Matching Methods
+  async calculateMatchingScore(eventId: string, contactId: string): Promise<number> {
+    const event = this.events.get(eventId);
+    const contact = this.contacts.get(contactId);
+
+    if (!event || !contact) return 0;
+
+    const account = this.accounts.get(contact.accountId);
+    if (!account) return 0;
+
+    let score = 0;
+
+    // ICP Match (40% weight)
+    if (account.icp === event.targetIcp) {
+      score += 40;
+    } else if (account.icp === 'Mid-Market' && event.targetIcp === 'Enterprise') {
+      score += 25; // Partial match
+    }
+
+    // Role Match (25% weight)
+    if (contact.role === 'decisor') {
+      score += 25;
+    } else if (contact.role === 'influenciador') {
+      score += 15;
+    }
+
+    // Recent Signals (20% weight)
+    const recentSignals = Array.from(this.signals.values()).filter(signal =>
+      signal.contactId === contactId &&
+      signal.createdAt > new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) // Last 30 days
+    );
+
+    if (recentSignals.length > 0) {
+      score += Math.min(recentSignals.length * 5, 20); // Max 20 points for signals
+    }
+
+    // Account Potential (10% weight)
+    if (account.potential === 'A') {
+      score += 10;
+    } else if (account.potential === 'B') {
+      score += 6;
+    } else if (account.potential === 'C') {
+      score += 3;
+    }
+
+    // Consent Check (5% weight)
+    if (contact.lgpdConsent?.email) {
+      score += 5;
+    }
+
+    return Math.min(Math.round(score), 100);
+  }
+
+  async getMatchingContacts(eventId: string, minScore: number = 50): Promise<(Contact & { account: Account; matchScore: number })[]> {
+    const event = this.events.get(eventId);
+    if (!event) return [];
+
+    const contacts = Array.from(this.contacts.values());
+    const results: (Contact & { account: Account; matchScore: number })[] = [];
+
+    for (const contact of contacts) {
+      if (!contact.isActive) continue;
+
+      const account = this.accounts.get(contact.accountId);
+      if (!account || account.status !== 'active') continue;
+
+      const matchScore = await this.calculateMatchingScore(eventId, contact.id);
+
+      if (matchScore >= minScore) {
+        results.push({
+          ...contact,
+          account,
+          matchScore
+        });
+      }
+    }
+
+    // Sort by match score descending
+    return results.sort((a, b) => b.matchScore - a.matchScore);
   }
 }
 

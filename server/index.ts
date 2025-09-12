@@ -1,6 +1,9 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { initializeAutomationTriggers } from "./services/automation";
+import { notificationService } from "./services/notifications";
+import { signalSimulator } from "./services/signal-simulator";
 
 const app = express();
 app.use(express.json());
@@ -56,6 +59,18 @@ app.use((req, res, next) => {
     serveStatic(app);
   }
 
+  // Initialize automation triggers
+  initializeAutomationTriggers();
+  log("Automation triggers initialized");
+
+  // Initialize signal simulator
+  signalSimulator.initialize();
+  log("Signal simulator initialized");
+
+  // Initialize WebSocket notifications
+  // notificationService.initialize(server);
+  // log("WebSocket notifications initialized");
+
   // ALWAYS serve the app on the port specified in the environment variable PORT
   // Other ports are firewalled. Default to 5000 if not specified.
   // this serves both the API and the client.
@@ -64,7 +79,6 @@ app.use((req, res, next) => {
   server.listen({
     port,
     host: "0.0.0.0",
-    reusePort: true,
   }, () => {
     log(`serving on port ${port}`);
   });

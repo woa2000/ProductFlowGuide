@@ -1,8 +1,12 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertAccountSchema, insertContactSchema, insertSignalSchema, insertEventSchema, insertTemplateSchema, insertAutomationSequenceSchema, insertEnrichmentRequestSchema } from "@shared/schema";
+import { insertAccountSchema, insertContactSchema, insertSignalSchema, insertEventSchema, insertTemplateSchema, insertAutomationSequenceSchema, insertEnrichmentRequestSchema, insertNewsSchema, insertMediaSchema, insertCommunicationSchema } from "@shared/schema";
 import { z } from "zod";
+import { sendAutomatedMessage, triggerAutomationSequence } from "./services/automation";
+import { enrichmentService } from "./services/enrichment";
+import { notificationService } from "./services/notifications";
+import { signalSimulator } from "./services/signal-simulator";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Accounts routes
@@ -66,11 +70,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.get("/api/contacts/:id", async (req, res) => {
-    const contact = await storage.getContact(req.params.id);
-    if (!contact) {
+    const contactDetails = await storage.getContactDetails(req.params.id);
+    if (!contactDetails) {
       return res.status(404).json({ message: "Contact not found" });
     }
-    res.json(contact);
+    res.json(contactDetails);
   });
 
   app.post("/api/contacts", async (req, res) => {
@@ -152,6 +156,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid data", errors: error.errors });
       }
       res.status(404).json({ message: "Signal not found" });
+    }
+  });
+
+  // Signal simulation routes
+  app.post("/api/signals/simulate/start", async (req, res) => {
+    try {
+      await signalSimulator.initialize();
+      const result = await signalSimulator.start();
+      
+      if (result.success) {
+        res.json(result);
+      } else {
+        res.status(400).json(result);
+      }
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: "Error starting signal simulation: " + (error as Error).message 
+      });
+    }
+  });
+
+  app.post("/api/signals/simulate/stop", async (req, res) => {
+    try {
+      const result = signalSimulator.stop();
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: "Error stopping signal simulation: " + (error as Error).message 
+      });
+    }
+  });
+
+  app.get("/api/signals/simulate/status", async (req, res) => {
+    try {
+      const status = signalSimulator.getStatus();
+      res.json(status);
+    } catch (error) {
+      res.status(500).json({ 
+        message: "Error getting simulation status: " + (error as Error).message 
+      });
     }
   });
 
@@ -258,6 +304,277 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid data", errors: error.errors });
       }
       res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // News routes
+  app.get("/api/news", async (req, res) => {
+    const { accountId, source, type } = req.query;
+    const news = await storage.getNews({
+      accountId: accountId as string,
+      source: source as string,
+      type: type as string,
+    });
+    res.json(news);
+  });
+
+  app.get("/api/news/:id", async (req, res) => {
+    const news = await storage.getNewsItem(req.params.id);
+    if (!news) {
+      return res.status(404).json({ message: "News not found" });
+    }
+    res.json(news);
+  });
+
+  app.post("/api/news", async (req, res) => {
+    try {
+      const validatedData = insertNewsSchema.parse(req.body);
+      const news = await storage.createNews(validatedData);
+      res.status(201).json(news);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.put("/api/news/:id", async (req, res) => {
+    try {
+      const validatedData = insertNewsSchema.partial().parse(req.body);
+      const news = await storage.updateNews(req.params.id, validatedData);
+      res.json(news);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid data", errors: error.errors });
+      }
+      res.status(404).json({ message: "News not found" });
+    }
+  });
+
+  app.delete("/api/news/:id", async (req, res) => {
+    const deleted = await storage.deleteNews(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ message: "News not found" });
+    }
+    res.status(204).send();
+  });
+
+  // Media routes
+  app.get("/api/media", async (req, res) => {
+    const { accountId, type, platform } = req.query;
+    const media = await storage.getMedia({
+      accountId: accountId as string,
+      type: type as string,
+      platform: platform as string,
+    });
+    res.json(media);
+  });
+
+  app.get("/api/media/:id", async (req, res) => {
+    const media = await storage.getMediaItem(req.params.id);
+    if (!media) {
+      return res.status(404).json({ message: "Media not found" });
+    }
+    res.json(media);
+  });
+
+  app.post("/api/media", async (req, res) => {
+    try {
+      const validatedData = insertMediaSchema.parse(req.body);
+      const media = await storage.createMedia(validatedData);
+      res.status(201).json(media);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.put("/api/media/:id", async (req, res) => {
+    try {
+      const validatedData = insertMediaSchema.partial().parse(req.body);
+      const media = await storage.updateMedia(req.params.id, validatedData);
+      res.json(media);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid data", errors: error.errors });
+      }
+      res.status(404).json({ message: "Media not found" });
+    }
+  });
+
+  app.delete("/api/media/:id", async (req, res) => {
+    const deleted = await storage.deleteMedia(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ message: "Media not found" });
+    }
+    res.status(204).send();
+  });
+
+  // Communications routes
+  app.get("/api/communications", async (req, res) => {
+    const { accountId, contactId, type, status } = req.query;
+    const communications = await storage.getCommunications({
+      accountId: accountId as string,
+      contactId: contactId as string,
+      type: type as string,
+      status: status as string,
+    });
+    res.json(communications);
+  });
+
+  app.get("/api/communications/:id", async (req, res) => {
+    const communication = await storage.getCommunication(req.params.id);
+    if (!communication) {
+      return res.status(404).json({ message: "Communication not found" });
+    }
+    res.json(communication);
+  });
+
+  app.post("/api/communications", async (req, res) => {
+    try {
+      const validatedData = insertCommunicationSchema.parse(req.body);
+      const communication = await storage.createCommunication(validatedData);
+      res.status(201).json(communication);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.put("/api/communications/:id", async (req, res) => {
+    try {
+      const validatedData = insertCommunicationSchema.partial().parse(req.body);
+      const communication = await storage.updateCommunication(req.params.id, validatedData);
+      res.json(communication);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid data", errors: error.errors });
+      }
+      res.status(404).json({ message: "Communication not found" });
+    }
+  });
+
+  app.delete("/api/communications/:id", async (req, res) => {
+    const deleted = await storage.deleteCommunication(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ message: "Communication not found" });
+    }
+    res.status(204).send();
+  });
+
+  // Advanced Matching routes
+  app.get("/api/events/:eventId/matching-score/:contactId", async (req, res) => {
+    try {
+      const score = await storage.calculateMatchingScore(req.params.eventId, req.params.contactId);
+      res.json({ score });
+    } catch (error) {
+      res.status(500).json({ message: "Error calculating matching score" });
+    }
+  });
+
+  app.get("/api/events/:eventId/matching-contacts", async (req, res) => {
+    try {
+      const minScore = parseInt(req.query.minScore as string) || 50;
+      const contacts = await storage.getMatchingContacts(req.params.eventId, minScore);
+      res.json(contacts);
+    } catch (error) {
+      res.status(500).json({ message: "Error getting matching contacts" });
+    }
+  });
+
+  // Automation routes
+  app.post("/api/automations/test", async (req, res) => {
+    try {
+      const { contactId, templateId } = req.body;
+
+      if (!contactId || !templateId) {
+        return res.status(400).json({ message: "contactId and templateId are required" });
+      }
+
+      const contact = await storage.getContact(contactId);
+      const template = await storage.getTemplate(templateId);
+
+      if (!contact || !template) {
+        return res.status(404).json({ message: "Contact or template not found" });
+      }
+
+      const success = await sendAutomatedMessage(contact, template);
+      res.json({ success, message: success ? "Message sent successfully" : "Failed to send message" });
+    } catch (error) {
+      res.status(500).json({ message: "Error sending automated message" });
+    }
+  });
+
+  app.post("/api/automations/trigger/:sequenceId/:contactId", async (req, res) => {
+    try {
+      await triggerAutomationSequence(req.params.sequenceId, req.params.contactId);
+      res.json({ message: "Automation sequence triggered successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Error triggering automation sequence" });
+    }
+  });
+
+  // Enrichment routes
+  app.post("/api/enrichment/contacts/:contactId", async (req, res) => {
+    try {
+      const { provider } = req.body;
+      const result = await enrichmentService.enrichContact(req.params.contactId, provider);
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ message: "Error enriching contact" });
+    }
+  });
+
+  app.post("/api/enrichment/accounts/:accountId", async (req, res) => {
+    try {
+      const { provider } = req.body;
+      const result = await enrichmentService.enrichAccount(req.params.accountId, provider);
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ message: "Error enriching account" });
+    }
+  });
+
+  app.get("/api/enrichment/providers", async (req, res) => {
+    try {
+      const providers = enrichmentService.getAvailableProviders();
+      res.json(providers);
+    } catch (error) {
+      res.status(500).json({ message: "Error getting providers" });
+    }
+  });
+
+  app.get("/api/enrichment/stats", async (req, res) => {
+    try {
+      const stats = await enrichmentService.getEnrichmentStats();
+      res.json(stats);
+    } catch (error) {
+      res.status(500).json({ message: "Error getting enrichment stats" });
+    }
+  });
+
+  // Notification routes
+  app.post("/api/notifications/test", async (req, res) => {
+    try {
+      const { type, title, message, priority } = req.body;
+      notificationService.notifySystemAlert(title || "Test Notification", message || "This is a test notification", priority || "medium");
+      res.json({ message: "Test notification sent" });
+    } catch (error) {
+      res.status(500).json({ message: "Error sending test notification" });
+    }
+  });
+
+  app.get("/api/notifications/stats", async (req, res) => {
+    try {
+      const stats = notificationService.getStats();
+      res.json(stats);
+    } catch (error) {
+      res.status(500).json({ message: "Error getting notification stats" });
     }
   });
 
