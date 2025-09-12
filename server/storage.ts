@@ -108,7 +108,7 @@ export class MemStorage implements IStorage {
 
   // Seed initial data
   private seedData() {
-    // Create sample accounts
+    // Create sample accounts with more variety
     const accounts = [
       {
         id: randomUUID(),
@@ -152,73 +152,228 @@ export class MemStorage implements IStorage {
         createdAt: new Date(),
         updatedAt: new Date(),
       },
+      {
+        id: randomUUID(),
+        name: "Mega Varejo S.A.",
+        cnpj: "22.333.444/0001-55",
+        sector: "Varejo",
+        size: "Enterprise",
+        icp: "Enterprise",
+        potential: "A",
+        status: "active",
+        website: "https://megavarejo.com.br",
+        description: "Rede nacional de varejo",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: randomUUID(),
+        name: "HealthTech Solutions",
+        cnpj: "33.444.555/0001-66",
+        sector: "Saúde",
+        size: "Mid-Market",
+        icp: "Mid-Market",
+        potential: "A",
+        status: "active",
+        website: "https://healthtech.com.br",
+        description: "Tecnologia para área da saúde",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: randomUUID(),
+        name: "EduTech Inovação",
+        cnpj: "44.555.666/0001-77",
+        sector: "Educação",
+        size: "SMB",
+        icp: "SMB",
+        potential: "B",
+        status: "active",
+        website: "https://edutech.com.br",
+        description: "Plataforma de educação online",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: randomUUID(),
+        name: "Banco Digital Plus",
+        cnpj: "55.666.777/0001-88",
+        sector: "Financeiro",
+        size: "Enterprise",
+        icp: "Enterprise",
+        potential: "A",
+        status: "active",
+        website: "https://bancodigitalplus.com.br",
+        description: "Banco 100% digital",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: randomUUID(),
+        name: "LogiMax Transportes",
+        cnpj: "66.777.888/0001-99",
+        sector: "Logística",
+        size: "Mid-Market",
+        icp: "Mid-Market",
+        potential: "B",
+        status: "prospect",
+        website: "https://logimax.com.br",
+        description: "Soluções em logística e transporte",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: randomUUID(),
+        name: "GreenEnergy Corp",
+        cnpj: "77.888.999/0001-00",
+        sector: "Energia",
+        size: "Enterprise",
+        icp: "Enterprise",
+        potential: "A",
+        status: "active",
+        website: "https://greenenergy.com.br",
+        description: "Energia renovável e sustentabilidade",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: randomUUID(),
+        name: "AgriTech Soluções",
+        cnpj: "88.999.000/0001-11",
+        sector: "Agronegócio",
+        size: "Mid-Market",
+        icp: "Mid-Market",
+        potential: "B",
+        status: "active",
+        website: "https://agritech.com.br",
+        description: "Tecnologia para o agronegócio",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: randomUUID(),
+        name: "RetailTech Innovations",
+        cnpj: "99.000.111/0001-22",
+        sector: "Varejo",
+        size: "SMB",
+        icp: "SMB",
+        potential: "C",
+        status: "prospect",
+        website: "https://retailtech.com.br",
+        description: "Inovações para pequeno varejo",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        id: randomUUID(),
+        name: "CloudFirst Technologies",
+        cnpj: "00.111.222/0001-33",
+        sector: "Tecnologia",
+        size: "Enterprise",
+        icp: "Enterprise",
+        potential: "A",
+        status: "active",
+        website: "https://cloudfirst.com.br",
+        description: "Soluções em cloud computing",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
     ];
 
     accounts.forEach(account => this.accounts.set(account.id, account));
 
-    // Create sample contacts
-    const contacts = [
-      {
-        id: randomUUID(),
-        accountId: accounts[0].id,
-        name: "João Silva",
-        email: "joao.silva@techcorp.com.br",
-        phone: "(11) 99999-9999",
-        linkedin: "linkedin.com/in/joaosilva",
-        role: "decisor",
-        department: "TI",
-        seniority: "Director",
-        isActive: true,
-        lgpdConsent: {
-          email: true,
-          sms: false,
-          linkedin: true,
-          updatedAt: new Date().toISOString(),
-        },
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      },
-      {
-        id: randomUUID(),
-        accountId: accounts[0].id,
-        name: "Marina Santos",
-        email: "marina.santos@techcorp.com.br",
-        phone: "(11) 98888-8888",
-        linkedin: "linkedin.com/in/marinasantos",
-        role: "decisor",
-        department: "TI",
-        seniority: "VP",
-        isActive: true,
-        lgpdConsent: {
-          email: true,
-          sms: true,
-          linkedin: true,
-          updatedAt: new Date().toISOString(),
-        },
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      },
-      {
-        id: randomUUID(),
-        accountId: accounts[1].id,
-        name: "Carlos Lima",
-        email: "carlos.lima@inovare.com",
-        phone: "(11) 97777-7777",
-        linkedin: "linkedin.com/in/carloslima",
-        role: "influenciador",
-        department: "Marketing",
-        seniority: "Manager",
-        isActive: true,
-        lgpdConsent: {
-          email: false,
-          sms: false,
-          linkedin: false,
-          updatedAt: new Date().toISOString(),
-        },
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      },
+    // Extended list of contact names and roles
+    const contactsData = [
+      // Tech Corp Brasil
+      { name: "João Silva", role: "decisor", department: "TI", seniority: "Director", email: "joao.silva", phone: "(11) 99999-9999" },
+      { name: "Marina Santos", role: "decisor", department: "TI", seniority: "VP", email: "marina.santos", phone: "(11) 98888-8888" },
+      { name: "Carlos Oliveira", role: "influenciador", department: "TI", seniority: "Manager", email: "carlos.oliveira", phone: "(11) 97777-7777" },
+      { name: "Ana Paula Costa", role: "decisor", department: "Compras", seniority: "Director", email: "ana.costa", phone: "(11) 96666-6666" },
+      
+      // Mega Varejo S.A.
+      { name: "Roberto Ferreira", role: "decisor", department: "Tecnologia", seniority: "CTO", email: "roberto.ferreira", phone: "(11) 95555-5555" },
+      { name: "Juliana Martins", role: "decisor", department: "Digital", seniority: "VP", email: "juliana.martins", phone: "(11) 94444-4444" },
+      { name: "Pedro Henrique", role: "influenciador", department: "E-commerce", seniority: "Manager", email: "pedro.henrique", phone: "(11) 93333-3333" },
+      { name: "Luciana Rocha", role: "decisor", department: "Inovação", seniority: "Director", email: "luciana.rocha", phone: "(11) 92222-2222" },
+      
+      // HealthTech Solutions
+      { name: "Dr. Fernando Lima", role: "decisor", department: "Produto", seniority: "CPO", email: "fernando.lima", phone: "(11) 91111-1111" },
+      { name: "Camila Alves", role: "influenciador", department: "TI", seniority: "Tech Lead", email: "camila.alves", phone: "(11) 90000-0000" },
+      { name: "Ricardo Souza", role: "decisor", department: "Negócios", seniority: "VP", email: "ricardo.souza", phone: "(11) 89999-9999" },
+      
+      // Banco Digital Plus
+      { name: "Maria Fernanda", role: "decisor", department: "Tecnologia", seniority: "CTO", email: "maria.fernanda", phone: "(11) 88888-8888" },
+      { name: "Alexandre Santos", role: "decisor", department: "Produto", seniority: "VP", email: "alexandre.santos", phone: "(11) 87777-7777" },
+      { name: "Beatriz Silva", role: "influenciador", department: "Data", seniority: "Manager", email: "beatriz.silva", phone: "(11) 86666-6666" },
+      { name: "Gustavo Pereira", role: "decisor", department: "Inovação", seniority: "Director", email: "gustavo.pereira", phone: "(11) 85555-5555" },
+      
+      // GreenEnergy Corp
+      { name: "Renata Campos", role: "decisor", department: "Tecnologia", seniority: "CTO", email: "renata.campos", phone: "(11) 84444-4444" },
+      { name: "Marcos Vieira", role: "influenciador", department: "Operações", seniority: "Manager", email: "marcos.vieira", phone: "(11) 83333-3333" },
+      { name: "Fernanda Castro", role: "decisor", department: "Sustentabilidade", seniority: "VP", email: "fernanda.castro", phone: "(11) 82222-2222" },
+      
+      // CloudFirst Technologies
+      { name: "Leonardo Dias", role: "decisor", department: "Engenharia", seniority: "VP", email: "leonardo.dias", phone: "(11) 81111-1111" },
+      { name: "Patricia Gomes", role: "decisor", department: "Produto", seniority: "CPO", email: "patricia.gomes", phone: "(11) 80000-0000" },
+      { name: "Thiago Ribeiro", role: "influenciador", department: "DevOps", seniority: "Tech Lead", email: "thiago.ribeiro", phone: "(11) 79999-9999" },
+      
+      // Inovare Ltd
+      { name: "Daniela Moreira", role: "decisor", department: "Consultoria", seniority: "Partner", email: "daniela.moreira", phone: "(11) 78888-8888" },
+      { name: "Rafael Cardoso", role: "influenciador", department: "Estratégia", seniority: "Senior", email: "rafael.cardoso", phone: "(11) 77777-7777" },
+      
+      // EduTech Inovação
+      { name: "Carla Mendes", role: "decisor", department: "Produto", seniority: "CEO", email: "carla.mendes", phone: "(11) 76666-6666" },
+      { name: "Bruno Costa", role: "influenciador", department: "Tecnologia", seniority: "Tech Lead", email: "bruno.costa", phone: "(11) 75555-5555" },
+      
+      // LogiMax Transportes
+      { name: "André Barbosa", role: "decisor", department: "Operações", seniority: "COO", email: "andre.barbosa", phone: "(11) 74444-4444" },
+      { name: "Vanessa Lima", role: "influenciador", department: "TI", seniority: "Manager", email: "vanessa.lima", phone: "(11) 73333-3333" },
+      
+      // AgriTech Soluções
+      { name: "Sergio Nascimento", role: "decisor", department: "Produto", seniority: "VP", email: "sergio.nascimento", phone: "(11) 72222-2222" },
+      { name: "Tatiana Freitas", role: "influenciador", department: "Pesquisa", seniority: "Manager", email: "tatiana.freitas", phone: "(11) 71111-1111" },
+      
+      // RetailTech Innovations
+      { name: "Felipe Rodrigues", role: "decisor", department: "Tecnologia", seniority: "CTO", email: "felipe.rodrigues", phone: "(11) 70000-0000" },
+      { name: "Aline Tavares", role: "influenciador", department: "Marketing", seniority: "Manager", email: "aline.tavares", phone: "(11) 69999-9999" },
+      
+      // StartupXYZ
+      { name: "Rodrigo Machado", role: "decisor", department: "Produto", seniority: "CEO", email: "rodrigo.machado", phone: "(11) 68888-8888" },
+      { name: "Isabella Santos", role: "influenciador", department: "Tecnologia", seniority: "Tech Lead", email: "isabella.santos", phone: "(11) 67777-7777" },
     ];
+
+    // Create contacts distributed across accounts
+    const contacts: any[] = [];
+    let contactIndex = 0;
+    
+    accounts.forEach((account, accountIndex) => {
+      const contactsPerAccount = accountIndex < 4 ? 4 : accountIndex < 8 ? 3 : 2; // More contacts for first accounts
+      
+      for (let i = 0; i < contactsPerAccount && contactIndex < contactsData.length; i++) {
+        const contactData = contactsData[contactIndex];
+        contacts.push({
+          id: randomUUID(),
+          accountId: account.id,
+          name: contactData.name,
+          email: `${contactData.email}@${account.website?.replace('https://', '') || 'company.com'}`,
+          phone: contactData.phone,
+          linkedin: `linkedin.com/in/${contactData.name.toLowerCase().replace(' ', '')}`,
+          role: contactData.role,
+          department: contactData.department,
+          seniority: contactData.seniority,
+          isActive: Math.random() > 0.1, // 90% active
+          lgpdConsent: {
+            email: Math.random() > 0.2, // 80% email consent
+            sms: Math.random() > 0.5, // 50% SMS consent
+            linkedin: Math.random() > 0.3, // 70% LinkedIn consent
+            updatedAt: new Date().toISOString(),
+          },
+          createdAt: new Date(Date.now() - Math.random() * 365 * 24 * 60 * 60 * 1000), // Random creation date within last year
+          updatedAt: new Date(),
+        });
+        contactIndex++;
+      }
+    });
 
     contacts.forEach(contact => this.contacts.set(contact.id, contact));
 

@@ -11,6 +11,7 @@ import Contacts from "@/pages/contacts";
 import ContactDetails from "./pages/contact-details";
 import Signals from "@/pages/signals";
 import Events from "@/pages/events";
+import EventDetails from "./pages/event-details";
 import Automations from "@/pages/automations";
 import Reports from "@/pages/reports";
 import LGPD from "@/pages/lgpd";
@@ -33,6 +34,7 @@ function Router() {
       <Route path="/contacts/:id" component={ContactDetails} />
       <Route path="/signals" component={Signals} />
       <Route path="/events" component={Events} />
+      <Route path="/events/:id" component={EventDetails} />
       <Route path="/automations" component={Automations} />
       <Route path="/reports" component={Reports} />
       <Route path="/lgpd" component={LGPD} />
