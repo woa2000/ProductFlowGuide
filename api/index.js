@@ -180,6 +180,149 @@ app.get('/api/events', async (req, res) => {
   }
 });
 
+app.get('/api/events/:id', async (req, res) => {
+  try {
+    const event = await store.getEventWithInvitations(req.params.id);
+    if (!event) {
+      return res.status(404).json({ error: 'Event not found' });
+    }
+    res.json(event);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.post('/api/events', async (req, res) => {
+  try {
+    const event = await store.createEvent(req.body);
+    res.status(201).json(event);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.put('/api/events/:id', async (req, res) => {
+  try {
+    const event = await store.updateEvent(req.params.id, req.body);
+    res.json(event);
+  } catch (error) {
+    if (error.message === 'Event not found') {
+      res.status(404).json({ error: error.message });
+    } else {
+      res.status(500).json({ error: error.message });
+    }
+  }
+});
+
+// Event invitations routes
+app.get('/api/events/:eventId/invitations', async (req, res) => {
+  try {
+    const invitations = await store.getEventInvitations(req.params.eventId);
+    res.json(invitations);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.post('/api/events/:eventId/invitations', async (req, res) => {
+  try {
+    const invitation = await store.createEventInvitation({
+      ...req.body,
+      eventId: req.params.eventId
+    });
+    res.status(201).json(invitation);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.put('/api/events/:eventId/invitations/:invitationId', async (req, res) => {
+  try {
+    const invitation = await store.updateEventInvitation(req.params.invitationId, req.body);
+    res.json(invitation);
+  } catch (error) {
+    if (error.message === 'Event invitation not found') {
+      res.status(404).json({ error: error.message });
+    } else {
+      res.status(500).json({ error: error.message });
+    }
+  }
+});
+
+// Event matching routes
+app.get('/api/events/:eventId/matching-score/:contactId', async (req, res) => {
+  try {
+    const score = await store.calculateMatchingScore(req.params.eventId, req.params.contactId);
+    res.json({ score });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.get('/api/events/:eventId/matching-contacts', async (req, res) => {
+  try {
+    const minScore = parseInt(req.query.minScore) || 50;
+    const contacts = await store.getMatchingContacts(req.params.eventId, minScore);
+    res.json(contacts);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Event details with participants and scores
+app.get('/api/events/:id/details', async (req, res) => {
+  try {
+    const event = await store.getEventWithInvitations(req.params.id);
+    if (!event) {
+      return res.status(404).json({ error: 'Event not found' });
+    }
+    
+    // Add matching scores to participants
+    const participants = await Promise.all(
+      event.invitations.map(async (invitation) => {
+        const score = await store.calculateMatchingScore(req.params.id, invitation.contactId);
+        return {
+          ...invitation,
+          matchingScore: score,
+        };
+      })
+    );
+    
+    res.json({
+      ...event,
+      participants,
+    });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Event analytics
+app.get('/api/events/:id/analytics', async (req, res) => {
+  try {
+    const event = await store.getEventWithInvitations(req.params.id);
+    if (!event) {
+      return res.status(404).json({ error: 'Event not found' });
+    }
+    
+    const analytics = {
+      totalInvited: event.invitations.length,
+      totalConfirmed: event.invitations.filter(i => i.status === "confirmed").length,
+      totalAttended: event.invitations.filter(i => i.status === "attended").length,
+      conversionRate: event.invitations.length > 0 
+        ? Math.round((event.invitations.filter(i => i.status === "confirmed").length / event.invitations.length) * 100)
+        : 0,
+      npsScore: 8.5, // Mock value
+      avgMatchingScore: 75, // Mock value
+      topPerformingSegment: "Enterprise", // Mock value
+    };
+    
+    res.json(analytics);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // Templates routes (basic)
 app.get('/api/templates', async (req, res) => {
   try {

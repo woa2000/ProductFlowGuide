@@ -178,6 +178,143 @@ class MemStorage {
     ];
 
     templates.forEach(template => this.templates.set(template.id, template));
+
+    // Seed events
+    const events = [
+      {
+        id: randomUUID(),
+        name: "Summit de Transformação Digital 2025",
+        description: "Evento exclusivo sobre as últimas tendências em transformação digital e inovação tecnológica",
+        type: "conference",
+        status: "active",
+        location: "São Paulo Convention Center",
+        eventDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 dias a partir de hoje
+        registrationDeadline: new Date(Date.now() + 20 * 24 * 60 * 60 * 1000), // 20 dias a partir de hoje
+        maxParticipants: 500,
+        currentParticipants: 287,
+        tags: ["transformação digital", "inovação", "tecnologia"],
+        createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000), // 10 dias atrás
+        updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        name: "Workshop: IA Generativa para Negócios",
+        description: "Workshop prático sobre como implementar soluções de IA generativa em processos empresariais",
+        type: "workshop",
+        status: "active",
+        location: "Espaço Inovação - Vila Madalena",
+        eventDate: new Date(Date.now() + 15 * 24 * 60 * 60 * 1000), // 15 dias a partir de hoje
+        registrationDeadline: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000), // 10 dias a partir de hoje
+        maxParticipants: 50,
+        currentParticipants: 42,
+        tags: ["IA", "workshop", "negócios"],
+        createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000), // 5 dias atrás
+        updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        name: "Meetup: Startups & Scale-ups",
+        description: "Networking e palestras sobre crescimento de startups e estratégias de scale-up",
+        type: "meetup",
+        status: "active",
+        location: "Google Campus São Paulo",
+        eventDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 dias a partir de hoje
+        registrationDeadline: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000), // 5 dias a partir de hoje
+        maxParticipants: 100,
+        currentParticipants: 78,
+        tags: ["startups", "networking", "empreendedorismo"],
+        createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 dias atrás
+        updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        name: "Conferência DevOps Brasil 2025",
+        description: "Principal evento de DevOps do país com cases de sucesso e melhores práticas",
+        type: "conference",
+        status: "draft",
+        location: "Centro de Convenções Frei Caneca",
+        eventDate: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000), // 60 dias a partir de hoje
+        registrationDeadline: new Date(Date.now() + 45 * 24 * 60 * 60 * 1000), // 45 dias a partir de hoje
+        maxParticipants: 800,
+        currentParticipants: 0,
+        tags: ["devops", "desenvolvimento", "infraestrutura"],
+        createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), // 2 dias atrás
+        updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        name: "Webinar: LGPD e Proteção de Dados",
+        description: "Webinar gratuito sobre compliance com LGPD e melhores práticas de proteção de dados",
+        type: "webinar",
+        status: "completed",
+        location: "Online",
+        eventDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000), // 7 dias atrás
+        registrationDeadline: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000), // 8 dias atrás
+        maxParticipants: 1000,
+        currentParticipants: 654,
+        tags: ["lgpd", "compliance", "dados"],
+        createdAt: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000), // 20 dias atrás
+        updatedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+      }
+    ];
+
+    events.forEach(event => this.events.set(event.id, event));
+
+    // Seed event invitations
+    const eventInvitations = [
+      // Summit de Transformação Digital - João Silva
+      {
+        id: randomUUID(),
+        eventId: events[0].id,
+        contactId: contacts[0].id,
+        status: "confirmed",
+        invitedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000),
+        respondedAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000),
+        notes: "Interesse especial em cases de IA"
+      },
+      // Summit de Transformação Digital - Marina Santos
+      {
+        id: randomUUID(),
+        eventId: events[0].id,
+        contactId: contacts[1].id,
+        status: "pending",
+        invitedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+        respondedAt: null,
+        notes: null
+      },
+      // Workshop IA - Carlos Lima
+      {
+        id: randomUUID(),
+        eventId: events[1].id,
+        contactId: contacts[2].id,
+        status: "confirmed",
+        invitedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+        respondedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+        notes: "Quer apresentar um case da empresa"
+      },
+      // Meetup Startups - João Silva
+      {
+        id: randomUUID(),
+        eventId: events[2].id,
+        contactId: contacts[0].id,
+        status: "declined",
+        invitedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+        respondedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+        notes: "Conflito de agenda"
+      },
+      // Webinar LGPD - Marina Santos
+      {
+        id: randomUUID(),
+        eventId: events[4].id,
+        contactId: contacts[1].id,
+        status: "attended",
+        invitedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000),
+        respondedAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000),
+        notes: "Participou ativamente do Q&A"
+      }
+    ];
+
+    eventInvitations.forEach(invitation => this.eventInvitations.set(invitation.id, invitation));
   }
 
   // Accounts
@@ -378,6 +515,152 @@ class MemStorage {
     }
     
     return events.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
+
+  async getEvent(id) {
+    return this.events.get(id);
+  }
+
+  async getEventWithInvitations(id) {
+    const event = this.events.get(id);
+    if (!event) return undefined;
+    
+    const invitations = Array.from(this.eventInvitations.values())
+      .filter(invitation => invitation.eventId === id)
+      .map(invitation => {
+        const contact = this.contacts.get(invitation.contactId);
+        const account = contact ? this.accounts.get(contact.accountId) : undefined;
+        return { 
+          ...invitation, 
+          contact: contact ? { ...contact, account } : undefined 
+        };
+      });
+    
+    return { ...event, invitations };
+  }
+
+  async createEvent(insertEvent) {
+    const id = randomUUID();
+    const event = {
+      ...insertEvent,
+      id,
+      status: insertEvent.status || 'draft',
+      currentParticipants: insertEvent.currentParticipants || 0,
+      tags: insertEvent.tags || [],
+      createdAt: new Date(),
+      updatedAt: new Date()
+    };
+    this.events.set(id, event);
+    return event;
+  }
+
+  async updateEvent(id, updateData) {
+    const event = this.events.get(id);
+    if (!event) throw new Error('Event not found');
+    
+    const updatedEvent = { 
+      ...event, 
+      ...updateData, 
+      updatedAt: new Date() 
+    };
+    this.events.set(id, updatedEvent);
+    return updatedEvent;
+  }
+
+  // Event Invitations
+  async getEventInvitations(eventId) {
+    return Array.from(this.eventInvitations.values())
+      .filter(invitation => invitation.eventId === eventId)
+      .map(invitation => {
+        const contact = this.contacts.get(invitation.contactId);
+        const account = contact ? this.accounts.get(contact.accountId) : undefined;
+        return { 
+          ...invitation, 
+          contact: contact ? { ...contact, account } : undefined 
+        };
+      })
+      .sort((a, b) => b.invitedAt.getTime() - a.invitedAt.getTime());
+  }
+
+  async createEventInvitation(insertInvitation) {
+    const id = randomUUID();
+    const invitation = {
+      ...insertInvitation,
+      id,
+      status: insertInvitation.status || 'pending',
+      invitedAt: new Date(),
+      respondedAt: insertInvitation.respondedAt || null,
+      notes: insertInvitation.notes || null
+    };
+    this.eventInvitations.set(id, invitation);
+    return invitation;
+  }
+
+  async updateEventInvitation(id, updateData) {
+    const invitation = this.eventInvitations.get(id);
+    if (!invitation) throw new Error('Event invitation not found');
+    
+    const updatedInvitation = { 
+      ...invitation, 
+      ...updateData,
+      respondedAt: updateData.status && updateData.status !== 'pending' 
+        ? (invitation.respondedAt || new Date()) 
+        : invitation.respondedAt
+    };
+    this.eventInvitations.set(id, updatedInvitation);
+    return updatedInvitation;
+  }
+
+  // Matching Score Calculation (mock implementation)
+  async calculateMatchingScore(eventId, contactId) {
+    const event = this.events.get(eventId);
+    const contact = this.contacts.get(contactId);
+    
+    if (!event || !contact) return 0;
+    
+    let score = 50; // Base score
+    
+    // Industry matching
+    const account = this.accounts.get(contact.accountId);
+    if (account) {
+      if (event.tags.some(tag => account.sector.toLowerCase().includes(tag.toLowerCase()))) {
+        score += 20;
+      }
+    }
+    
+    // Seniority matching
+    if (contact.seniority === 'Director' || contact.seniority === 'VP') {
+      score += 15;
+    }
+    
+    // Role matching
+    if (contact.role === 'decisor') {
+      score += 10;
+    }
+    
+    // Random factor for demonstration
+    score += Math.floor(Math.random() * 10) - 5;
+    
+    return Math.max(0, Math.min(100, score));
+  }
+
+  async getMatchingContacts(eventId, minScore = 50) {
+    const contacts = Array.from(this.contacts.values());
+    const matchingContacts = [];
+    
+    for (const contact of contacts) {
+      const score = await this.calculateMatchingScore(eventId, contact.id);
+      if (score >= minScore) {
+        const account = this.accounts.get(contact.accountId);
+        matchingContacts.push({
+          ...contact,
+          account,
+          matchingScore: score
+        });
+      }
+    }
+    
+    return matchingContacts.sort((a, b) => b.matchingScore - a.matchingScore);
   }
 
   // Templates
