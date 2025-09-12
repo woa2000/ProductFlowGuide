@@ -2,6 +2,7 @@ import { randomUUID } from 'crypto';
 
 class MemStorage {
   constructor() {
+    console.log('Initializing MemStorage...');
     this.users = new Map();
     this.accounts = new Map();
     this.contacts = new Map();
@@ -14,12 +15,24 @@ class MemStorage {
     this.news = new Map();
     this.media = new Map();
     this.communications = new Map();
-    this.seedData();
+    
+    try {
+      this.seedData();
+      console.log('MemStorage initialized successfully');
+      console.log(`Loaded: ${this.accounts.size} accounts, ${this.contacts.size} contacts, ${this.signals.size} signals, ${this.events.size} events`);
+    } catch (error) {
+      console.error('Error initializing MemStorage:', error);
+      throw error;
+    }
   }
 
   seedData() {
-    // Seed accounts
-    const accounts = [
+    console.log('Starting to seed data...');
+    
+    try {
+      // Seed accounts
+      console.log('Seeding accounts...');
+      const accounts = [
       {
         id: randomUUID(),
         name: "Tech Corp Brasil",
@@ -860,6 +873,12 @@ class MemStorage {
     ];
 
     eventInvitations.forEach(invitation => this.eventInvitations.set(invitation.id, invitation));
+    
+    console.log('Data seeded successfully');
+    } catch (error) {
+      console.error('Error seeding data:', error);
+      throw error;
+    }
   }
 
   // Accounts
@@ -951,202 +970,93 @@ class MemStorage {
     const contact = await this.getContact(id);
     if (!contact) return undefined;
 
-    // Generate detailed mock data based on contact information
-    const generateCareerHistory = (contact) => {
-      const currentCompany = contact.account?.name || "Empresa Atual";
-      const previousCompanies = [
-        "Microsoft Brasil", "Google", "Amazon", "IBM", "Oracle", "Salesforce",
-        "SAP", "Accenture", "Deloitte", "PwC", "EY", "KPMG", "McKinsey",
-        "Stone", "Nubank", "PagSeguro", "XP Inc", "BTG Pactual"
-      ];
-      
-      const history = [];
-      const currentYear = new Date().getFullYear();
-      let yearOffset = 0;
-      
-      // Current position
-      history.push({
-        company: currentCompany,
-        position: `${contact.seniority} de ${contact.department}`,
-        startDate: new Date(currentYear - 2, 0, 1).toISOString(),
-        endDate: null,
-        duration: "2 anos",
-        description: `Responsável pela estratégia e execução de ${contact.department.toLowerCase()} na ${currentCompany}`,
-        isCurrent: true
-      });
-      
-      // Previous positions (2-4 positions)
-      const numPrevious = Math.floor(Math.random() * 3) + 2;
-      yearOffset = 2;
-      
-      for (let i = 0; i < numPrevious; i++) {
-        const duration = Math.floor(Math.random() * 3) + 1;
-        const prevCompany = previousCompanies[Math.floor(Math.random() * previousCompanies.length)];
-        const prevSeniorities = ["Analyst", "Senior Analyst", "Manager", "Senior Manager"];
-        const prevSeniority = prevSeniorities[Math.min(i + 1, prevSeniorities.length - 1)];
-        
-        history.push({
-          company: prevCompany,
-          position: `${prevSeniority} de ${contact.department}`,
-          startDate: new Date(currentYear - yearOffset - duration, 0, 1).toISOString(),
-          endDate: new Date(currentYear - yearOffset, 0, 1).toISOString(),
-          duration: `${duration} ${duration === 1 ? 'ano' : 'anos'}`,
-          description: `Atuação em projetos estratégicos de ${contact.department.toLowerCase()}`,
+    try {
+      // Simplified mock details for better performance
+      const careerHistory = [
+        {
+          company: contact.account?.name || "Empresa Atual",
+          position: `${contact.seniority} de ${contact.department}`,
+          startDate: new Date(2022, 0, 1).toISOString(),
+          endDate: null,
+          duration: "2 anos",
+          description: `Responsável pela estratégia de ${contact.department.toLowerCase()}`,
+          isCurrent: true
+        },
+        {
+          company: "Empresa Anterior",
+          position: `Manager de ${contact.department}`,
+          startDate: new Date(2019, 0, 1).toISOString(),
+          endDate: new Date(2022, 0, 1).toISOString(),
+          duration: "3 anos",
+          description: "Gestão de projetos estratégicos",
           isCurrent: false
-        });
-        
-        yearOffset += duration;
-      }
-      
-      return history;
-    };
-
-    const generateEducation = (contact) => {
-      const universities = [
-        "USP", "UNICAMP", "UNESP", "FGV", "Insper", "PUC-SP", "Mackenzie",
-        "UFMG", "UFRJ", "UFPR", "UFSC", "UnB", "UFC", "UFPE"
+        }
       ];
-      
-      const courses = {
-        "TI": ["Ciência da Computação", "Engenharia de Software", "Sistemas de Informação"],
-        "Marketing": ["Administração", "Marketing", "Comunicação Social"],
-        "CEO": ["Administração", "Engenharia", "Economia"],
-        "Operações": ["Engenharia Industrial", "Administração", "Engenharia de Produção"],
-        "Medicina": ["Medicina", "Biomedicina", "Enfermagem"],
-        "Produto": ["Design", "Engenharia", "Administração"],
-        "Acadêmico": ["Pedagogia", "Educação", "Psicologia"],
-        "Comercial": ["Administração", "Marketing", "Vendas"],
-        "Sustentabilidade": ["Engenharia Ambiental", "Biologia", "Administração"],
-        "Engenharia": ["Engenharia Elétrica", "Engenharia Mecânica", "Engenharia Civil"],
-        "Estratégia": ["Administração", "Economia", "Engenharia"]
-      };
-      
-      const education = [];
-      const currentYear = new Date().getFullYear();
-      
-      // Graduation
-      const university = universities[Math.floor(Math.random() * universities.length)];
-      const coursesForDept = courses[contact.department] || ["Administração"];
-      const course = coursesForDept[Math.floor(Math.random() * coursesForDept.length)];
-      
-      education.push({
-        institution: university,
-        degree: "Bacharelado",
-        field: course,
-        startYear: currentYear - 20,
-        endYear: currentYear - 16,
-        description: `Graduação em ${course}`
-      });
-      
-      // MBA/Pós (for senior positions)
-      if (contact.seniority === "VP" || contact.seniority === "Director" || contact.seniority === "C-Level") {
-        education.push({
-          institution: "FGV",
-          degree: "MBA",
-          field: "Gestão Estratégica",
-          startYear: currentYear - 8,
-          endYear: currentYear - 6,
-          description: "MBA em Gestão Estratégica e Liderança"
-        });
-      }
-      
-      return education;
-    };
 
-    const generateSocialActivity = (contact) => {
-      const activities = [
-        "Participou do Summit de Transformação Digital 2024",
-        "Palestrante no evento Tech Leaders São Paulo",
-        "Artigo publicado: 'O Futuro da Transformação Digital'",
-        "Participação no painel sobre inovação tecnológica",
-        "Workshop sobre liderança em tempos de mudança",
-        "Certificação em Agile Leadership",
-        "Menção em ranking dos profissionais mais influentes do setor"
+      const education = [
+        {
+          institution: "USP",
+          degree: "Bacharelado",
+          field: contact.department === "TI" ? "Ciência da Computação" : "Administração",
+          startYear: 2005,
+          endYear: 2009,
+          description: "Graduação completa"
+        }
       ];
-      
-      const recentActivities = [];
-      const numActivities = Math.floor(Math.random() * 4) + 2;
-      
-      for (let i = 0; i < numActivities; i++) {
-        const activity = activities[Math.floor(Math.random() * activities.length)];
-        recentActivities.push({
-          date: new Date(Date.now() - Math.random() * 365 * 24 * 60 * 60 * 1000).toISOString(),
-          content: activity,
-          platform: "LinkedIn",
-          engagement: Math.floor(Math.random() * 100) + 20
-        });
-      }
-      
-      return {
-        linkedin: recentActivities.sort((a, b) => new Date(b.date) - new Date(a.date))
-      };
-    };
 
-    const generateProfile = (contact) => {
-      const skillsByDepartment = {
-        "TI": ["Cloud Computing", "DevOps", "Arquitetura de Software", "Gestão de Equipes", "Transformação Digital"],
-        "Marketing": ["Marketing Digital", "Growth Hacking", "Analytics", "Branding", "Customer Experience"],
-        "CEO": ["Liderança Estratégica", "Gestão de Negócios", "Fusões e Aquisições", "Visão de Mercado"],
-        "Operações": ["Lean Manufacturing", "Six Sigma", "Gestão de Processos", "Supply Chain", "Qualidade"],
-        "Medicina": ["Telemedicina", "Gestão Hospitalar", "Pesquisa Clínica", "Saúde Digital"],
-        "Produto": ["Product Management", "UX/UI Design", "Data Analytics", "Metodologias Ágeis"],
-        "Acadêmico": ["Pedagogia Digital", "Gestão Educacional", "Pesquisa Acadêmica", "E-learning"],
-        "Comercial": ["Vendas Consultivas", "Gestão de Clientes", "Negociação", "CRM", "Business Development"],
-        "Sustentabilidade": ["Energia Renovável", "ESG", "Sustentabilidade Corporativa", "Green Technologies"],
-        "Engenharia": ["Gestão de Projetos", "Inovação Tecnológica", "Sustentabilidade", "Automação"],
-        "Estratégia": ["Planejamento Estratégico", "Business Intelligence", "Consultoria", "Transformação Organizacional"]
+      const socialActivity = {
+        linkedin: [
+          {
+            date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+            content: "Participou do evento de transformação digital",
+            platform: "LinkedIn",
+            engagement: 45
+          }
+        ]
       };
 
-      const bios = {
-        "VP": `${contact.seniority} de ${contact.department} com mais de 15 anos de experiência no setor. Especialista em transformação digital e liderança de equipes de alto desempenho.`,
-        "Director": `${contact.seniority} de ${contact.department} com sólida experiência em gestão estratégica e inovação. Responsável por liderar iniciativas de crescimento e modernização.`,
-        "C-Level": `Executivo sênior com ampla experiência em liderança empresarial e desenvolvimento de negócios. Visionário em estratégias de mercado e inovação.`,
-        "Manager": `Gestor experiente em ${contact.department} com foco em resultados e desenvolvimento de equipes. Especialista em processos e otimização operacional.`,
-        "Senior Manager": `Líder sênior com expertise em ${contact.department} e gestão de projetos complexos. Reconhecido pela capacidade de entregar resultados excepcionais.`
-      };
-
-      return {
-        bio: bios[contact.seniority] || `Profissional experiente em ${contact.department} com foco em inovação e resultados.`,
-        skills: skillsByDepartment[contact.department] || ["Gestão", "Liderança", "Estratégia"],
-        languages: ["Português", "Inglês", "Espanhol"].slice(0, Math.floor(Math.random() * 2) + 2),
+      const profile = {
+        bio: `${contact.seniority} de ${contact.department} com experiência em gestão e liderança.`,
+        skills: contact.department === "TI" 
+          ? ["Cloud Computing", "Gestão de Equipes", "Transformação Digital"]
+          : ["Gestão", "Liderança", "Estratégia"],
+        languages: ["Português", "Inglês"],
         location: "São Paulo, Brasil"
       };
-    };
 
-    const timeInCurrentRole = () => {
-      const months = Math.floor(Math.random() * 24) + 6;
-      const years = Math.floor(months / 12);
-      const remainingMonths = months % 12;
-      
-      if (years > 0) {
-        return remainingMonths > 0 ? `${years} ano${years > 1 ? 's' : ''} e ${remainingMonths} mese${remainingMonths > 1 ? 's' : ''}` : `${years} ano${years > 1 ? 's' : ''}`;
-      }
-      return `${months} mese${months > 1 ? 's' : ''}`;
-    };
-
-    const timeInCompany = () => {
-      const months = Math.floor(Math.random() * 60) + 12;
-      const years = Math.floor(months / 12);
-      const remainingMonths = months % 12;
-      
-      if (years > 0) {
-        return remainingMonths > 0 ? `${years} ano${years > 1 ? 's' : ''} e ${remainingMonths} mese${remainingMonths > 1 ? 's' : ''}` : `${years} ano${years > 1 ? 's' : ''}`;
-      }
-      return `${months} mese${months > 1 ? 's' : ''}`;
-    };
-
-    return {
-      ...contact,
-      careerHistory: generateCareerHistory(contact),
-      education: generateEducation(contact),
-      currentJob: {
-        timeInCurrentRole: timeInCurrentRole(),
-        timeInCompany: timeInCompany(),
-        department: contact.department
-      },
-      socialActivity: generateSocialActivity(contact),
-      profile: generateProfile(contact)
-    };
+      return {
+        ...contact,
+        careerHistory,
+        education,
+        currentJob: {
+          timeInCurrentRole: "2 anos",
+          timeInCompany: "2 anos",
+          department: contact.department
+        },
+        socialActivity,
+        profile
+      };
+    } catch (error) {
+      console.error('Error generating contact details:', error);
+      // Fallback to basic details
+      return {
+        ...contact,
+        careerHistory: [],
+        education: [],
+        currentJob: {
+          timeInCurrentRole: "N/A",
+          timeInCompany: "N/A",
+          department: contact.department || "N/A"
+        },
+        socialActivity: { linkedin: [] },
+        profile: {
+          bio: "Professional profile information.",
+          skills: [],
+          languages: ["Português"],
+          location: "Brasil"
+        }
+      };
+    }
   }
 
   async createContact(insertContact) {

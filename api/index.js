@@ -346,10 +346,13 @@ app.get('/api/automation-sequences', async (req, res) => {
 // Dashboard stats route
 app.get('/api/dashboard/stats', async (req, res) => {
   try {
+    console.log('Dashboard stats request received');
     const accounts = await store.getAccounts();
     const contacts = await store.getContacts();
     const signals = await store.getSignals();
     const events = await store.getEvents();
+
+    console.log(`Data loaded: ${accounts.length} accounts, ${contacts.length} contacts, ${signals.length} signals, ${events.length} events`);
 
     const stats = {
       roi: 425,
@@ -367,9 +370,25 @@ app.get('/api/dashboard/stats', async (req, res) => {
       activeEvents: events.filter(e => e.status === "active"),
     };
 
+    console.log('Stats generated successfully');
     res.json(stats);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error('Error in dashboard stats:', error);
+    res.status(500).json({ error: error.message, stack: error.stack });
+  }
+});
+
+// Accounts routes
+app.get('/api/accounts', async (req, res) => {
+  try {
+    console.log('Accounts request received');
+    const { icp, status, search } = req.query;
+    const accounts = await store.getAccounts({ icp, status, search });
+    console.log(`Retrieved ${accounts.length} accounts`);
+    res.json(accounts);
+  } catch (error) {
+    console.error('Error in accounts route:', error);
+    res.status(500).json({ error: error.message, stack: error.stack });
   }
 });
 
