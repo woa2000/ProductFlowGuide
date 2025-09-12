@@ -347,13 +347,27 @@ app.get('/api/automation-sequences', async (req, res) => {
 app.get('/api/dashboard/stats', async (req, res) => {
   try {
     console.log('Dashboard stats request received');
+    console.log('Store available:', !!store);
+    
+    console.log('Getting accounts...');
     const accounts = await store.getAccounts();
+    console.log('Accounts loaded:', accounts.length);
+    
+    console.log('Getting contacts...');
     const contacts = await store.getContacts();
+    console.log('Contacts loaded:', contacts.length);
+    
+    console.log('Getting signals...');
     const signals = await store.getSignals();
+    console.log('Signals loaded:', signals.length);
+    
+    console.log('Getting events...');
     const events = await store.getEvents();
+    console.log('Events loaded:', events.length);
 
     console.log(`Data loaded: ${accounts.length} accounts, ${contacts.length} contacts, ${signals.length} signals, ${events.length} events`);
 
+    console.log('Generating stats...');
     const stats = {
       roi: 425,
       roiChange: 12,
