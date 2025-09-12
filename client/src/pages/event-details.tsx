@@ -85,38 +85,60 @@ export default function EventDetails() {
     enabled: !!id,
   });
 
-  // Mock data for participants with matching scores
-  const participants: EventParticipant[] = event?.invitations?.map((invitation, index) => ({
+  // Fetch event details with participants and scores
+  const { data: eventDetails, isLoading: detailsLoading } = useQuery({
+    queryKey: ["/api/events", id, "details"],
+    queryFn: async () => {
+      const response = await fetch(`/api/events/${id}/details`);
+      if (!response.ok) throw new Error("Failed to fetch event details");
+      return response.json();
+    },
+    enabled: !!id,
+  });
+
+  // Fetch event analytics
+  const { data: analytics, isLoading: analyticsLoading } = useQuery<EventAnalytics>({
+    queryKey: ["/api/events", id, "analytics"],
+    queryFn: async () => {
+      const response = await fetch(`/api/events/${id}/analytics`);
+      if (!response.ok) throw new Error("Failed to fetch event analytics");
+      return response.json();
+    },
+    enabled: !!id,
+  });
+
+  // Fetch event communications
+  const { data: communications, isLoading: communicationsLoading } = useQuery({
+    queryKey: ["/api/communications", "event", id],
+    queryFn: async () => {
+      const response = await fetch(`/api/communications?eventId=${id}`);
+      if (!response.ok) throw new Error("Failed to fetch communications");
+      return response.json();
+    },
+    enabled: !!id,
+  });
+
+  // Process participants with real data from API
+  const participants: EventParticipant[] = eventDetails?.participants?.map((participant: any) => ({
     contact: {
-      ...invitation.contact,
-      account: {
-        name: `Empresa ${index + 1}`,
-        size: ["Enterprise", "Mid-Market", "SMB"][index % 3],
-        sector: ["Tecnologia", "Varejo", "Saúde", "Financeiro"][index % 4],
+      ...participant.contact,
+      account: participant.contact?.account || {
+        name: "Empresa Não Informada",
+        size: "Unknown",
+        sector: "Outros",
       },
     },
-    invitation,
-    matchingScore: Math.floor(Math.random() * 40) + 60, // 60-100 score range
+    invitation: participant,
+    matchingScore: participant.matchingScore || 0,
     matchingBreakdown: {
-      icpAlignment: Math.floor(Math.random() * 30) + 15,
-      roleRelevance: Math.floor(Math.random() * 25) + 10,
-      companySize: Math.floor(Math.random() * 20) + 5,
-      departmentFit: Math.floor(Math.random() * 15) + 5,
-      previousEngagement: Math.floor(Math.random() * 10) + 2,
+      icpAlignment: Math.floor((participant.matchingScore || 0) * 0.4),
+      roleRelevance: Math.floor((participant.matchingScore || 0) * 0.3),
+      companySize: Math.floor((participant.matchingScore || 0) * 0.15),
+      departmentFit: Math.floor((participant.matchingScore || 0) * 0.1),
+      previousEngagement: Math.floor((participant.matchingScore || 0) * 0.05),
     },
-    lastEngagement: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000),
+    lastEngagement: participant.respondedAt ? new Date(participant.respondedAt) : undefined,
   })) || [];
-
-  // Mock analytics
-  const analytics: EventAnalytics = {
-    totalInvited: participants.length,
-    totalConfirmed: Math.floor(participants.length * 0.7),
-    totalAttended: event?.status === "completed" ? Math.floor(participants.length * 0.6) : 0,
-    conversionRate: event?.status === "completed" ? 60 : 70,
-    npsScore: 8.5,
-    avgMatchingScore: participants.reduce((acc, p) => acc + p.matchingScore, 0) / participants.length || 0,
-    topPerformingSegment: "Enterprise",
-  };
 
   const getScoreColor = (score: number) => {
     if (score >= 80) return "bg-green-500";
@@ -161,7 +183,7 @@ export default function EventDetails() {
     return true;
   });
 
-  if (eventLoading) {
+  if (eventLoading || detailsLoading || analyticsLoading) {
     return (
       <div className="flex-1 overflow-auto p-6">
         <div className="animate-pulse space-y-6">
@@ -172,7 +194,7 @@ export default function EventDetails() {
     );
   }
 
-  if (!event) {
+  if (!event || !analytics) {
     return (
       <div className="flex-1 overflow-auto p-6">
         <div className="text-center py-12">
@@ -500,16 +522,63 @@ export default function EventDetails() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-center py-8">
-                <MessageSquare className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-foreground mb-2">Nenhuma comunicação ainda</h3>
-                <p className="text-muted-foreground mb-4">
-                  Envie convites, lembretes e atualizações para os participantes.
-                </p>
-                <Button className="ml-yellow text-black">
-                  Enviar Primeiro Convite
-                </Button>
-              </div>
+              {communicationsLoading ? (
+                <div className="space-y-4">
+                  {[1, 2, 3].map((i) => (
+                    <div key={i} className="animate-pulse">
+                      <div className="h-4 bg-muted rounded w-3/4 mb-2"></div>
+                      <div className="h-3 bg-muted rounded w-1/2"></div>
+                    </div>
+                  ))}
+                </div>
+              ) : communications && communications.length > 0 ? (
+                <div className="space-y-4">
+                  {communications.map((communication: any) => (
+                    <div key={communication.id} className="border-l-4 border-blue-500 pl-4 py-3">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <div className="flex items-center space-x-2 mb-1">
+                            <Badge className="bg-blue-100 text-blue-800">
+                              {communication.type === "email" ? "Email" : 
+                               communication.type === "sms" ? "SMS" : 
+                               communication.type === "linkedin" ? "LinkedIn" : "Outro"}
+                            </Badge>
+                            <span className="text-sm text-muted-foreground">
+                              {format(new Date(communication.sentAt), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}
+                            </span>
+                          </div>
+                          <h4 className="font-medium">{communication.subject}</h4>
+                          <p className="text-sm text-muted-foreground mt-1">
+                            {communication.content.substring(0, 150)}
+                            {communication.content.length > 150 && "..."}
+                          </p>
+                        </div>
+                        <Badge className={
+                          communication.status === "sent" ? "bg-green-100 text-green-800" :
+                          communication.status === "delivered" ? "bg-blue-100 text-blue-800" :
+                          communication.status === "opened" ? "bg-purple-100 text-purple-800" :
+                          "bg-gray-100 text-gray-800"
+                        }>
+                          {communication.status === "sent" ? "Enviado" :
+                           communication.status === "delivered" ? "Entregue" :
+                           communication.status === "opened" ? "Aberto" : "Pendente"}
+                        </Badge>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8">
+                  <MessageSquare className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                  <h3 className="text-lg font-medium text-foreground mb-2">Nenhuma comunicação ainda</h3>
+                  <p className="text-muted-foreground mb-4">
+                    Envie convites, lembretes e atualizações para os participantes.
+                  </p>
+                  <Button className="ml-yellow text-black">
+                    Enviar Primeiro Convite
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
         </TabsContent>

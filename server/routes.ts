@@ -415,10 +415,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Communications routes
   app.get("/api/communications", async (req, res) => {
-    const { accountId, contactId, type, status } = req.query;
+    const { accountId, contactId, eventId, type, status } = req.query;
     const communications = await storage.getCommunications({
       accountId: accountId as string,
       contactId: contactId as string,
+      eventId: eventId as string,
       type: type as string,
       status: status as string,
     });
@@ -495,13 +496,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Event not found" });
       }
       
-      // Add matching scores to participants
+      // Add matching scores and account info to participants
       const participants = await Promise.all(
         event.invitations.map(async (invitation) => {
           const score = await storage.calculateMatchingScore(req.params.id, invitation.contactId);
+          const account = await storage.getAccount(invitation.contact.accountId);
           return {
             ...invitation,
             matchingScore: score,
+            contact: {
+              ...invitation.contact,
+              account: account || {
+                name: "Conta não encontrada",
+                size: "Unknown",
+                sector: "Outros",
+              },
+            },
           };
         })
       );

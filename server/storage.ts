@@ -1,5 +1,6 @@
 import { type User, type InsertUser, type Account, type InsertAccount, type Contact, type InsertContact, type ContactWithAccount, type Signal, type InsertSignal, type SignalWithDetails, type Event, type InsertEvent, type EventInvitation, type InsertEventInvitation, type Template, type InsertTemplate, type AutomationSequence, type InsertAutomationSequence, type EnrichmentRequest, type InsertEnrichmentRequest, type AccountWithContacts, type EventWithInvitations, type News, type InsertNews, type Media, type InsertMedia, type Communication, type InsertCommunication, type ContactDetails } from "@shared/schema";
 import { randomUUID } from "crypto";
+import { initializeEventSimulation } from "./mock-data/event-simulation";
 
 // Storage interface
 export interface IStorage {
@@ -81,7 +82,7 @@ export interface IStorage {
   deleteMedia(id: string): Promise<boolean>;
 
   // Communications
-  getCommunications(filters?: { accountId?: string; contactId?: string; type?: string; status?: string }): Promise<Communication[]>;
+  getCommunications(filters?: { accountId?: string; contactId?: string; eventId?: string; type?: string; status?: string }): Promise<Communication[]>;
   getCommunication(id: string): Promise<Communication | undefined>;
   createCommunication(communication: InsertCommunication): Promise<Communication>;
   updateCommunication(id: string, communication: Partial<InsertCommunication>): Promise<Communication>;
@@ -104,6 +105,17 @@ export class MemStorage implements IStorage {
 
   constructor() {
     this.seedData();
+    // Initialize event simulation asynchronously
+    this.initializeEventSimulation();
+  }
+
+  private async initializeEventSimulation() {
+    try {
+      await initializeEventSimulation(this);
+      console.log("Event simulation initialized successfully");
+    } catch (error) {
+      console.error("Failed to initialize event simulation:", error);
+    }
   }
 
   // Seed initial data
@@ -1303,7 +1315,7 @@ export class MemStorage implements IStorage {
   }
 
   // Communications
-  async getCommunications(filters?: { accountId?: string; contactId?: string; type?: string; status?: string }): Promise<Communication[]> {
+  async getCommunications(filters?: { accountId?: string; contactId?: string; eventId?: string; type?: string; status?: string }): Promise<Communication[]> {
     let communications = Array.from(this.communications.values());
 
     if (filters?.accountId) {
@@ -1312,6 +1324,16 @@ export class MemStorage implements IStorage {
 
     if (filters?.contactId) {
       communications = communications.filter(item => item.contactId === filters.contactId);
+    }
+
+    if (filters?.eventId) {
+      // For now, we'll filter communications that might be related to the event
+      // This would typically be done by having an eventId field in the communication
+      // or by filtering contacts who are invited to the event
+      const eventInvitations = Array.from(this.eventInvitations.values())
+        .filter(invitation => invitation.eventId === filters.eventId);
+      const contactIds = eventInvitations.map(invitation => invitation.contactId);
+      communications = communications.filter(item => contactIds.includes(item.contactId || ""));
     }
 
     if (filters?.type) {
