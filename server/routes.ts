@@ -487,6 +487,60 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Event details with participants and scores
+  app.get("/api/events/:id/details", async (req, res) => {
+    try {
+      const event = await storage.getEventWithInvitations(req.params.id);
+      if (!event) {
+        return res.status(404).json({ message: "Event not found" });
+      }
+      
+      // Add matching scores to participants
+      const participants = await Promise.all(
+        event.invitations.map(async (invitation) => {
+          const score = await storage.calculateMatchingScore(req.params.id, invitation.contactId);
+          return {
+            ...invitation,
+            matchingScore: score,
+          };
+        })
+      );
+      
+      res.json({
+        ...event,
+        participants,
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Error getting event details" });
+    }
+  });
+
+  // Event analytics
+  app.get("/api/events/:id/analytics", async (req, res) => {
+    try {
+      const event = await storage.getEventWithInvitations(req.params.id);
+      if (!event) {
+        return res.status(404).json({ message: "Event not found" });
+      }
+      
+      const analytics = {
+        totalInvited: event.invitations.length,
+        totalConfirmed: event.invitations.filter(i => i.status === "confirmed").length,
+        totalAttended: event.invitations.filter(i => i.status === "attended").length,
+        conversionRate: event.invitations.length > 0 
+          ? Math.round((event.invitations.filter(i => i.status === "confirmed").length / event.invitations.length) * 100)
+          : 0,
+        npsScore: 8.5, // Mock value
+        avgMatchingScore: 75, // Mock value
+        topPerformingSegment: "Enterprise", // Mock value
+      };
+      
+      res.json(analytics);
+    } catch (error) {
+      res.status(500).json({ message: "Error getting event analytics" });
+    }
+  });
+
   // Automation routes
   app.post("/api/automations/test", async (req, res) => {
     try {

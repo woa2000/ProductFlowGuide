@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { Plus, Search, Calendar, Users, MapPin, Clock, TrendingUp } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,7 @@ export default function Events() {
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [selectedType, setSelectedType] = useState<string>("all");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [, setLocation] = useLocation();
   const { toast } = useToast();
 
   const form = useForm<InsertEvent>({
@@ -201,7 +203,7 @@ export default function Events() {
                     <FormItem>
                       <FormLabel>Descrição</FormLabel>
                       <FormControl>
-                        <Textarea {...field} rows={3} data-testid="textarea-event-description" />
+                        <Textarea {...field} value={field.value || ""} rows={3} data-testid="textarea-event-description" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -321,7 +323,7 @@ export default function Events() {
                     <FormItem>
                       <FormLabel>Local</FormLabel>
                       <FormControl>
-                        <Input {...field} placeholder="São Paulo - SP ou Online" data-testid="input-event-location" />
+                        <Input {...field} value={field.value || ""} placeholder="São Paulo - SP ou Online" data-testid="input-event-location" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -491,11 +493,21 @@ export default function Events() {
                       Criado em {format(new Date(event.createdAt), "dd/MM/yyyy", { locale: ptBR })}
                     </span>
                     <div className="flex space-x-2">
-                      <Button variant="outline" size="sm" data-testid={`button-view-${event.id}`}>
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        onClick={() => setLocation(`/events/${event.id}`)}
+                        data-testid={`button-view-${event.id}`}
+                      >
                         Ver Detalhes
                       </Button>
                       {event.status === "active" && (
-                        <Button size="sm" className="ml-yellow text-black" data-testid={`button-manage-${event.id}`}>
+                        <Button 
+                          size="sm" 
+                          className="ml-yellow text-black" 
+                          onClick={() => setLocation(`/events/${event.id}`)}
+                          data-testid={`button-manage-${event.id}`}
+                        >
                           Gerenciar
                         </Button>
                       )}
