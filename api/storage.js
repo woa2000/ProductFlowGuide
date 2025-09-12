@@ -823,7 +823,7 @@ class MemStorage {
       {
         id: randomUUID(),
         eventId: events[3].id,
-        contactId: contacts[15].id, // Eduardo Santos
+        contactId: contacts[14].id, // Eduardo Santos
         status: "pending",
         invitedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
         respondedAt: null,
