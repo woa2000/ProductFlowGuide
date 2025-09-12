@@ -406,5 +406,74 @@ app.get('/api/accounts', async (req, res) => {
   }
 });
 
+app.get('/api/accounts/:id', async (req, res) => {
+  try {
+    const account = await store.getAccount(req.params.id);
+    if (!account) {
+      return res.status(404).json({ error: 'Account not found' });
+    }
+    res.json(account);
+  } catch (error) {
+    console.error('Error in account details:', error);
+    res.status(500).json({ error: error.message, stack: error.stack });
+  }
+});
+
+app.get('/api/accounts/:id/contacts', async (req, res) => {
+  try {
+    const account = await store.getAccountWithContacts(req.params.id);
+    if (!account) {
+      return res.status(404).json({ error: 'Account not found' });
+    }
+    res.json(account);
+  } catch (error) {
+    console.error('Error in account contacts:', error);
+    res.status(500).json({ error: error.message, stack: error.stack });
+  }
+});
+
+app.get('/api/accounts/:id/news', async (req, res) => {
+  try {
+    const news = await store.getAccountNews(req.params.id);
+    res.json(news);
+  } catch (error) {
+    console.error('Error in account news:', error);
+    res.status(500).json({ error: error.message, stack: error.stack });
+  }
+});
+
+app.get('/api/accounts/:id/media', async (req, res) => {
+  try {
+    const media = await store.getAccountMedia(req.params.id);
+    res.json(media);
+  } catch (error) {
+    console.error('Error in account media:', error);
+    res.status(500).json({ error: error.message, stack: error.stack });
+  }
+});
+
+app.get('/api/accounts/:id/communications', async (req, res) => {
+  try {
+    const communications = await store.getAccountCommunications(req.params.id);
+    res.json(communications);
+  } catch (error) {
+    console.error('Error in account communications:', error);
+    res.status(500).json({ error: error.message, stack: error.stack });
+  }
+});
+
+app.get('/api/accounts/:id/all-data', async (req, res) => {
+  try {
+    const accountData = await store.getAccountWithAllData(req.params.id);
+    if (!accountData) {
+      return res.status(404).json({ error: 'Account not found' });
+    }
+    res.json(accountData);
+  } catch (error) {
+    console.error('Error in account all data:', error);
+    res.status(500).json({ error: error.message, stack: error.stack });
+  }
+});
+
 // Export for Vercel
 export default app;

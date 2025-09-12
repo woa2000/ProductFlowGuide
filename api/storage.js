@@ -44,6 +44,70 @@ class MemStorage {
         status: "active",
         website: "https://techcorp.com.br",
         description: "Empresa líder em soluções tecnológicas",
+        news: [
+          {
+            id: randomUUID(),
+            title: "Tech Corp Brasil lança nova plataforma de IA para empresas",
+            content: "A Tech Corp Brasil anunciou hoje o lançamento de sua nova plataforma de inteligência artificial, que promete revolucionar a forma como as empresas brasileiras utilizam dados para tomada de decisão.",
+            source: "TechCrunch Brasil",
+            publishedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://techcrunch.com/techcorp-ia-launch",
+            type: "product_launch",
+            tags: ["IA", "inovação", "tecnologia"]
+          },
+          {
+            id: randomUUID(),
+            title: "Tech Corp recebe investimento de R$ 200 milhões",
+            content: "A empresa de tecnologia Tech Corp Brasil anunciou ter recebido um investimento de R$ 200 milhões em rodada de financiamento liderada por fundos internacionais.",
+            source: "Valor Econômico",
+            publishedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://valor.com.br/techcorp-investimento",
+            type: "funding",
+            tags: ["investimento", "financiamento", "crescimento"]
+          }
+        ],
+        media: [
+          {
+            id: randomUUID(),
+            title: "CEO da Tech Corp fala sobre futuro da IA no Brasil",
+            content: "Em entrevista exclusiva, João Silva, CEO da Tech Corp Brasil, discute os desafios e oportunidades da inteligência artificial no mercado brasileiro.",
+            source: "Folha de S.Paulo",
+            publishedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://folha.com.br/entrevista-techcorp",
+            type: "interview",
+            tags: ["entrevista", "CEO", "IA"]
+          },
+          {
+            id: randomUUID(),
+            title: "Tech Corp Brasil: Case de sucesso em transformação digital",
+            content: "Reportagem especial sobre como a Tech Corp Brasil ajudou grandes empresas brasileiras em sua jornada de transformação digital.",
+            source: "Exame",
+            publishedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://exame.com/case-techcorp",
+            type: "case_study",
+            tags: ["case study", "transformação digital", "sucesso"]
+          }
+        ],
+        communications: [
+          {
+            id: randomUUID(),
+            title: "Tech Corp Brasil anuncia expansão para América Latina",
+            content: "Comunicado oficial sobre a expansão da Tech Corp Brasil para países da América Latina, com abertura de escritórios no México e Argentina.",
+            type: "press_release",
+            publishedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://techcorp.com.br/press-release-expansao",
+            tags: ["expansão", "internacional", "crescimento"]
+          },
+          {
+            id: randomUUID(),
+            title: "Tech Corp lança programa de diversidade e inclusão",
+            content: "A Tech Corp Brasil anunciou o lançamento de seu programa de diversidade e inclusão, com metas ambiciosas para os próximos 3 anos.",
+            type: "announcement",
+            publishedAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://techcorp.com.br/diversidade-inclusao",
+            tags: ["diversidade", "inclusão", "cultura"]
+          }
+        ],
         createdAt: new Date(),
         updatedAt: new Date()
       },
@@ -58,6 +122,51 @@ class MemStorage {
         status: "prospect",
         website: "https://inovare.com",
         description: "Consultoria em inovação",
+        news: [
+          {
+            id: randomUUID(),
+            title: "Inovare Ltd ajuda 50 empresas a implementarem inovação aberta",
+            content: "A consultoria Inovare Ltd anunciou ter ajudado mais de 50 empresas brasileiras a implementarem programas de inovação aberta nos últimos 2 anos.",
+            source: "Gazeta Mercantil",
+            publishedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://gazeta.com.br/inovare-inovacao-aberta",
+            type: "achievement",
+            tags: ["inovação aberta", "consultoria", "sucesso"]
+          },
+          {
+            id: randomUUID(),
+            title: "Inovare lança metodologia própria de inovação",
+            content: "A Inovare Ltd apresentou sua nova metodologia proprietária para aceleração de processos de inovação em empresas de médio porte.",
+            source: "Estado de S.Paulo",
+            publishedAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://estadao.com.br/inovare-metodologia",
+            type: "product_launch",
+            tags: ["metodologia", "inovação", "consultoria"]
+          }
+        ],
+        media: [
+          {
+            id: randomUUID(),
+            title: "Como a Inovare está revolucionando a consultoria brasileira",
+            content: "Matéria especial sobre a trajetória da Inovare Ltd e seu impacto no ecossistema de inovação brasileiro.",
+            source: "IstoÉ Dinheiro",
+            publishedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://istoedinheiro.com.br/inovare-revolucao",
+            type: "feature",
+            tags: ["consultoria", "inovação", "brasil"]
+          }
+        ],
+        communications: [
+          {
+            id: randomUUID(),
+            title: "Inovare Ltd completa 10 anos de atuação",
+            content: "Comunicado celebrando os 10 anos da Inovare Ltd no mercado brasileiro de consultoria em inovação.",
+            type: "announcement",
+            publishedAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://inovare.com/10-anos",
+            tags: ["aniversário", "história", "crescimento"]
+          }
+        ],
         createdAt: new Date(),
         updatedAt: new Date()
       },
@@ -72,6 +181,41 @@ class MemStorage {
         status: "inactive",
         website: "https://startupxyz.com",
         description: "Startup de serviços financeiros",
+        news: [
+          {
+            id: randomUUID(),
+            title: "StartupXYZ lança app de pagamentos instantâneos",
+            content: "A fintech StartupXYZ anunciou o lançamento de seu novo aplicativo de pagamentos instantâneos, prometendo revolucionar o mercado brasileiro.",
+            source: "StartSe",
+            publishedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://startse.com/startupxyz-pagamentos",
+            type: "product_launch",
+            tags: ["fintech", "pagamentos", "startup"]
+          }
+        ],
+        media: [
+          {
+            id: randomUUID(),
+            title: "StartupXYZ: A nova geração de fintechs brasileiras",
+            content: "Entrevista com o CEO Pedro Fernandes sobre os desafios e oportunidades no mercado de pagamentos brasileiro.",
+            source: "Pequenas Empresas & Grandes Negócios",
+            publishedAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://peg.com.br/startupxyz-fintech",
+            type: "interview",
+            tags: ["fintech", "startup", "pagamentos"]
+          }
+        ],
+        communications: [
+          {
+            id: randomUUID(),
+            title: "StartupXYZ recebe investimento-anjo",
+            content: "A StartupXYZ anunciou ter recebido investimento de R$ 2 milhões de investidores-anjo para acelerar seu crescimento.",
+            type: "press_release",
+            publishedAt: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://startupxyz.com/investimento-anjo",
+            tags: ["investimento", "startup", "crescimento"]
+          }
+        ],
         createdAt: new Date(),
         updatedAt: new Date()
       },
@@ -86,6 +230,51 @@ class MemStorage {
         status: "active",
         website: "https://megacorp.ind.br",
         description: "Conglomerado industrial líder no setor automotivo",
+        news: [
+          {
+            id: randomUUID(),
+            title: "MegaCorp Indústria investe R$ 500 milhões em automação",
+            content: "A MegaCorp Indústria anunciou investimento de R$ 500 milhões em automação industrial para os próximos 3 anos.",
+            source: "Automotive Business",
+            publishedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://automotive.com/megacorp-automacao",
+            type: "investment",
+            tags: ["automação", "indústria", "investimento"]
+          },
+          {
+            id: randomUUID(),
+            title: "MegaCorp lança linha sustentável de veículos elétricos",
+            content: "A MegaCorp Indústria apresentou sua nova linha de veículos elétricos com foco em sustentabilidade e redução de emissões.",
+            source: "Auto Esporte",
+            publishedAt: new Date(Date.now() - 11 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://autoesporte.com/megacorp-ve-eletrico",
+            type: "product_launch",
+            tags: ["veículos elétricos", "sustentabilidade", "inovação"]
+          }
+        ],
+        media: [
+          {
+            id: randomUUID(),
+            title: "MegaCorp: Transformação digital na indústria pesada",
+            content: "Reportagem sobre como a MegaCorp está liderando a transformação digital no setor industrial brasileiro.",
+            source: "Indústria & Comércio",
+            publishedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://industriaecomercio.com/megacorp-transformacao",
+            type: "feature",
+            tags: ["indústria", "transformação digital", "automação"]
+          }
+        ],
+        communications: [
+          {
+            id: randomUUID(),
+            title: "MegaCorp Indústria alcança recorde de produção",
+            content: "Comunicado oficial sobre o recorde histórico de produção alcançado pela MegaCorp Indústria no último trimestre.",
+            type: "announcement",
+            publishedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://megacorp.ind.br/record-producao",
+            tags: ["produção", "recorde", "crescimento"]
+          }
+        ],
         createdAt: new Date(),
         updatedAt: new Date()
       },
@@ -100,6 +289,51 @@ class MemStorage {
         status: "active",
         website: "https://healthtech.com.br",
         description: "Tecnologia para área da saúde",
+        news: [
+          {
+            id: randomUUID(),
+            title: "HealthTech Solutions recebe investimento de R$ 50 milhões",
+            content: "A HealthTech Solutions anunciou ter recebido investimento de R$ 50 milhões em rodada Series B para expansão de sua plataforma de telemedicina.",
+            source: "Health Tech Brasil",
+            publishedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://healthtech.com.br/investimento-50m",
+            type: "funding",
+            tags: ["investimento", "telemedicina", "saúde"]
+          },
+          {
+            id: randomUUID(),
+            title: "HealthTech lança IA para diagnóstico precoce",
+            content: "A HealthTech Solutions apresentou sua nova ferramenta de IA capaz de auxiliar no diagnóstico precoce de doenças cardíacas.",
+            source: "Medicina S/A",
+            publishedAt: new Date(Date.now() - 13 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://medicinas.com/healthtech-ia-diagnostico",
+            type: "product_launch",
+            tags: ["IA", "diagnóstico", "saúde"]
+          }
+        ],
+        media: [
+          {
+            id: randomUUID(),
+            title: "Como a HealthTech está revolucionando a saúde brasileira",
+            content: "Entrevista com a CEO Dra. Juliana Carvalho sobre o impacto da tecnologia na saúde pública brasileira.",
+            source: "Revista Saúde",
+            publishedAt: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://revistasaude.com/healthtech-revolucao",
+            type: "interview",
+            tags: ["saúde", "tecnologia", "inovação"]
+          }
+        ],
+        communications: [
+          {
+            id: randomUUID(),
+            title: "HealthTech Solutions expande para 10 novos estados",
+            content: "Comunicado oficial sobre a expansão da cobertura da HealthTech Solutions para mais 10 estados brasileiros.",
+            type: "press_release",
+            publishedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://healthtech.com.br/expansao-10-estados",
+            tags: ["expansão", "cobertura", "crescimento"]
+          }
+        ],
         createdAt: new Date(),
         updatedAt: new Date()
       },
@@ -114,6 +348,51 @@ class MemStorage {
         status: "prospect",
         website: "https://edutech.edu.br",
         description: "Plataforma de educação online",
+        news: [
+          {
+            id: randomUUID(),
+            title: "EduTech Brasil alcança 1 milhão de alunos",
+            content: "A EduTech Brasil anunciou ter alcançado a marca de 1 milhão de alunos ativos em sua plataforma de educação online.",
+            source: "Educação & Tecnologia",
+            publishedAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://educacaoetecnologia.com/edutech-1m-alunos",
+            type: "milestone",
+            tags: ["educação", "crescimento", "plataforma"]
+          },
+          {
+            id: randomUUID(),
+            title: "EduTech lança cursos de IA para professores",
+            content: "A EduTech Brasil lançou uma nova linha de cursos especializados em inteligência artificial voltados para professores.",
+            source: "Nova Escola",
+            publishedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://novaescola.com/edutech-cursos-ia",
+            type: "product_launch",
+            tags: ["educação", "IA", "professores"]
+          }
+        ],
+        media: [
+          {
+            id: randomUUID(),
+            title: "EduTech Brasil: Democratizando o acesso à educação",
+            content: "Matéria especial sobre como a EduTech Brasil está transformando o acesso à educação de qualidade no Brasil.",
+            source: "Folha de S.Paulo",
+            publishedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://folha.com.br/edutech-democratizacao",
+            type: "feature",
+            tags: ["educação", "democratização", "tecnologia"]
+          }
+        ],
+        communications: [
+          {
+            id: randomUUID(),
+            title: "EduTech Brasil firma parceria com MEC",
+            content: "Comunicado oficial sobre a parceria estratégica entre EduTech Brasil e Ministério da Educação para desenvolvimento de conteúdo educacional.",
+            type: "press_release",
+            publishedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://edutech.edu.br/parceria-mec",
+            tags: ["parceria", "MEC", "educação"]
+          }
+        ],
         createdAt: new Date(),
         updatedAt: new Date()
       },
@@ -128,6 +407,51 @@ class MemStorage {
         status: "active",
         website: "https://retailplus.com.br",
         description: "Rede nacional de varejo",
+        news: [
+          {
+            id: randomUUID(),
+            title: "RetailPlus abre 50 novas lojas no interior",
+            content: "A RetailPlus anunciou a abertura de 50 novas lojas no interior de São Paulo, expandindo sua presença nacional.",
+            source: "Valor Econômico",
+            publishedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://valor.com.br/retailplus-50-lojas",
+            type: "expansion",
+            tags: ["expansão", "varejo", "crescimento"]
+          },
+          {
+            id: randomUUID(),
+            title: "RetailPlus lança app de compras com realidade aumentada",
+            content: "A RetailPlus apresentou seu novo aplicativo de compras que utiliza realidade aumentada para melhorar a experiência do cliente.",
+            source: "Retail News",
+            publishedAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://retailnews.com/retailplus-app-ra",
+            type: "product_launch",
+            tags: ["tecnologia", "varejo", "inovação"]
+          }
+        ],
+        media: [
+          {
+            id: randomUUID(),
+            title: "RetailPlus: O futuro do varejo brasileiro",
+            content: "Entrevista com a CEO Lucia Mendes sobre as tendências do varejo e como a RetailPlus está se preparando para o futuro.",
+            source: "Exame",
+            publishedAt: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://exame.com/retailplus-futuro-varejo",
+            type: "interview",
+            tags: ["varejo", "tendências", "inovação"]
+          }
+        ],
+        communications: [
+          {
+            id: randomUUID(),
+            title: "RetailPlus lança campanha de sustentabilidade",
+            content: "A RetailPlus anunciou o lançamento de sua campanha de sustentabilidade, com metas de redução de emissões e uso de materiais recicláveis.",
+            type: "announcement",
+            publishedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://retailplus.com.br/campanha-sustentabilidade",
+            tags: ["sustentabilidade", "meio ambiente", "responsabilidade"]
+          }
+        ],
         createdAt: new Date(),
         updatedAt: new Date()
       },
@@ -142,6 +466,51 @@ class MemStorage {
         status: "active",
         website: "https://greenenergy.com.br",
         description: "Soluções em energia renovável",
+        news: [
+          {
+            id: randomUUID(),
+            title: "GreenEnergy Co instala maior parque solar do Brasil",
+            content: "A GreenEnergy Co anunciou a instalação do maior parque solar fotovoltaico do Brasil, com capacidade de 500 MW.",
+            source: "Energia Sustentável",
+            publishedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://energiasustentavel.com/greenenergy-parque-solar",
+            type: "achievement",
+            tags: ["energia solar", "sustentabilidade", "recorde"]
+          },
+          {
+            id: randomUUID(),
+            title: "GreenEnergy lança sistema de armazenamento de energia",
+            content: "A GreenEnergy Co apresentou seu novo sistema de armazenamento de energia para residências e empresas.",
+            source: "O Estado de S.Paulo",
+            publishedAt: new Date(Date.now() - 11 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://estadao.com.br/greenenergy-armazenamento",
+            type: "product_launch",
+            tags: ["armazenamento", "energia", "tecnologia"]
+          }
+        ],
+        media: [
+          {
+            id: randomUUID(),
+            title: "GreenEnergy: Pioneira na transição energética brasileira",
+            content: "Reportagem especial sobre o papel da GreenEnergy Co na transição para energia limpa no Brasil.",
+            source: "IstoÉ",
+            publishedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://istoe.com/greenenergy-transicao-energetica",
+            type: "feature",
+            tags: ["energia limpa", "transição energética", "sustentabilidade"]
+          }
+        ],
+        communications: [
+          {
+            id: randomUUID(),
+            title: "GreenEnergy Co recebe prêmio de sustentabilidade",
+            content: "Comunicado oficial sobre a GreenEnergy Co ter recebido o prêmio de Empresa Mais Sustentável do Ano.",
+            type: "announcement",
+            publishedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+            url: "https://greenenergy.com.br/premio-sustentabilidade",
+            tags: ["prêmio", "sustentabilidade", "reconhecimento"]
+          }
+        ],
         createdAt: new Date(),
         updatedAt: new Date()
       }
@@ -917,6 +1286,41 @@ class MemStorage {
       .filter(contact => contact.accountId === id);
     
     return { ...account, contacts };
+  }
+
+  async getAccountNews(id) {
+    const account = this.accounts.get(id);
+    return account?.news || [];
+  }
+
+  async getAccountMedia(id) {
+    const account = this.accounts.get(id);
+    return account?.media || [];
+  }
+
+  async getAccountCommunications(id) {
+    const account = this.accounts.get(id);
+    return account?.communications || [];
+  }
+
+  async getAccountWithAllData(id) {
+    const account = this.accounts.get(id);
+    if (!account) return undefined;
+    
+    const contacts = Array.from(this.contacts.values())
+      .filter(contact => contact.accountId === id);
+    
+    const news = account.news || [];
+    const media = account.media || [];
+    const communications = account.communications || [];
+    
+    return { 
+      ...account, 
+      contacts,
+      news,
+      media,
+      communications
+    };
   }
 
   async createAccount(insertAccount) {
