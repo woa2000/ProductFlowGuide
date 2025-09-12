@@ -61,6 +61,76 @@ class MemStorage {
         description: "Startup de serviços financeiros",
         createdAt: new Date(),
         updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        name: "MegaCorp Indústria",
+        cnpj: "33.444.555/0001-77",
+        sector: "Industrial",
+        size: "Enterprise",
+        icp: "Enterprise",
+        potential: "A",
+        status: "active",
+        website: "https://megacorp.ind.br",
+        description: "Conglomerado industrial líder no setor automotivo",
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        name: "HealthTech Solutions",
+        cnpj: "44.555.666/0001-88",
+        sector: "Saúde",
+        size: "Mid-Market",
+        icp: "Mid-Market",
+        potential: "A",
+        status: "active",
+        website: "https://healthtech.com.br",
+        description: "Tecnologia para área da saúde",
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        name: "EduTech Brasil",
+        cnpj: "55.666.777/0001-99",
+        sector: "Educação",
+        size: "SMB",
+        icp: "SMB",
+        potential: "B",
+        status: "prospect",
+        website: "https://edutech.edu.br",
+        description: "Plataforma de educação online",
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        name: "RetailPlus",
+        cnpj: "66.777.888/0001-00",
+        sector: "Varejo",
+        size: "Enterprise",
+        icp: "Enterprise",
+        potential: "B",
+        status: "active",
+        website: "https://retailplus.com.br",
+        description: "Rede nacional de varejo",
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        name: "GreenEnergy Co",
+        cnpj: "77.888.999/0001-11",
+        sector: "Energia",
+        size: "Mid-Market",
+        icp: "Mid-Market",
+        potential: "A",
+        status: "active",
+        website: "https://greenenergy.com.br",
+        description: "Soluções em energia renovável",
+        createdAt: new Date(),
+        updatedAt: new Date()
       }
     ];
 
@@ -68,6 +138,7 @@ class MemStorage {
 
     // Seed contacts
     const contacts = [
+      // Tech Corp Brasil
       {
         id: randomUUID(),
         accountId: accounts[0].id,
@@ -110,6 +181,28 @@ class MemStorage {
       },
       {
         id: randomUUID(),
+        accountId: accounts[0].id,
+        name: "Ricardo Oliveira",
+        email: "ricardo.oliveira@techcorp.com.br",
+        phone: "(11) 97777-5555",
+        linkedin: "linkedin.com/in/ricardooliveira",
+        role: "influenciador",
+        department: "Produto",
+        seniority: "Senior Manager",
+        isActive: true,
+        lgpdConsent: {
+          email: true,
+          sms: false,
+          linkedin: true,
+          updatedAt: new Date().toISOString()
+        },
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      
+      // Inovare Ltd
+      {
+        id: randomUUID(),
         accountId: accounts[1].id,
         name: "Carlos Lima",
         email: "carlos.lima@inovare.com",
@@ -127,6 +220,238 @@ class MemStorage {
         },
         createdAt: new Date(),
         updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[1].id,
+        name: "Ana Costa",
+        email: "ana.costa@inovare.com",
+        phone: "(11) 96666-4444",
+        linkedin: "linkedin.com/in/anacosta",
+        role: "decisor",
+        department: "Estratégia",
+        seniority: "VP",
+        isActive: true,
+        lgpdConsent: {
+          email: true,
+          sms: true,
+          linkedin: true,
+          updatedAt: new Date().toISOString()
+        },
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+
+      // StartupXYZ
+      {
+        id: randomUUID(),
+        accountId: accounts[2].id,
+        name: "Pedro Fernandes",
+        email: "pedro.fernandes@startupxyz.com",
+        phone: "(11) 95555-3333",
+        linkedin: "linkedin.com/in/pedrofernandes",
+        role: "decisor",
+        department: "CEO",
+        seniority: "C-Level",
+        isActive: true,
+        lgpdConsent: {
+          email: true,
+          sms: false,
+          linkedin: true,
+          updatedAt: new Date().toISOString()
+        },
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+
+      // MegaCorp Indústria
+      {
+        id: randomUUID(),
+        accountId: accounts[3].id,
+        name: "Fernanda Rodrigues",
+        email: "fernanda.rodrigues@megacorp.ind.br",
+        phone: "(11) 94444-2222",
+        linkedin: "linkedin.com/in/fernandarodrigues",
+        role: "decisor",
+        department: "Operações",
+        seniority: "Director",
+        isActive: true,
+        lgpdConsent: {
+          email: true,
+          sms: true,
+          linkedin: true,
+          updatedAt: new Date().toISOString()
+        },
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[3].id,
+        name: "Roberto Alves",
+        email: "roberto.alves@megacorp.ind.br",
+        phone: "(11) 93333-1111",
+        linkedin: "linkedin.com/in/robertoalves",
+        role: "influenciador",
+        department: "TI",
+        seniority: "Manager",
+        isActive: true,
+        lgpdConsent: {
+          email: true,
+          sms: false,
+          linkedin: true,
+          updatedAt: new Date().toISOString()
+        },
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+
+      // HealthTech Solutions
+      {
+        id: randomUUID(),
+        accountId: accounts[4].id,
+        name: "Dra. Juliana Carvalho",
+        email: "juliana.carvalho@healthtech.com.br",
+        phone: "(11) 92222-9999",
+        linkedin: "linkedin.com/in/julianacarvalho",
+        role: "decisor",
+        department: "Medicina",
+        seniority: "VP",
+        isActive: true,
+        lgpdConsent: {
+          email: true,
+          sms: true,
+          linkedin: true,
+          updatedAt: new Date().toISOString()
+        },
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[4].id,
+        name: "Marcos Pereira",
+        email: "marcos.pereira@healthtech.com.br",
+        phone: "(11) 91111-8888",
+        linkedin: "linkedin.com/in/marcospereira",
+        role: "influenciador",
+        department: "Produto",
+        seniority: "Senior Manager",
+        isActive: true,
+        lgpdConsent: {
+          email: true,
+          sms: false,
+          linkedin: true,
+          updatedAt: new Date().toISOString()
+        },
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+
+      // EduTech Brasil
+      {
+        id: randomUUID(),
+        accountId: accounts[5].id,
+        name: "Prof. Gabriel Martins",
+        email: "gabriel.martins@edutech.edu.br",
+        phone: "(11) 90000-7777",
+        linkedin: "linkedin.com/in/gabrielmartins",
+        role: "decisor",
+        department: "Acadêmico",
+        seniority: "Director",
+        isActive: true,
+        lgpdConsent: {
+          email: true,
+          sms: false,
+          linkedin: true,
+          updatedAt: new Date().toISOString()
+        },
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+
+      // RetailPlus
+      {
+        id: randomUUID(),
+        accountId: accounts[6].id,
+        name: "Lucia Mendes",
+        email: "lucia.mendes@retailplus.com.br",
+        phone: "(11) 89999-6666",
+        linkedin: "linkedin.com/in/luciamendes",
+        role: "decisor",
+        department: "Comercial",
+        seniority: "VP",
+        isActive: true,
+        lgpdConsent: {
+          email: true,
+          sms: true,
+          linkedin: true,
+          updatedAt: new Date().toISOString()
+        },
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[6].id,
+        name: "Bruno Nascimento",
+        email: "bruno.nascimento@retailplus.com.br",
+        phone: "(11) 88888-5555",
+        linkedin: "linkedin.com/in/brunonascimento",
+        role: "influenciador",
+        department: "TI",
+        seniority: "Manager",
+        isActive: true,
+        lgpdConsent: {
+          email: true,
+          sms: false,
+          linkedin: true,
+          updatedAt: new Date().toISOString()
+        },
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+
+      // GreenEnergy Co
+      {
+        id: randomUUID(),
+        accountId: accounts[7].id,
+        name: "Carla Souza",
+        email: "carla.souza@greenenergy.com.br",
+        phone: "(11) 87777-4444",
+        linkedin: "linkedin.com/in/carlasouza",
+        role: "decisor",
+        department: "Sustentabilidade",
+        seniority: "Director",
+        isActive: true,
+        lgpdConsent: {
+          email: true,
+          sms: true,
+          linkedin: true,
+          updatedAt: new Date().toISOString()
+        },
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        accountId: accounts[7].id,
+        name: "Eduardo Santos",
+        email: "eduardo.santos@greenenergy.com.br",
+        phone: "(11) 86666-3333",
+        linkedin: "linkedin.com/in/eduardosantos",
+        role: "influenciador",
+        department: "Engenharia",
+        seniority: "Senior Manager",
+        isActive: true,
+        lgpdConsent: {
+          email: true,
+          sms: false,
+          linkedin: true,
+          updatedAt: new Date().toISOString()
+        },
+        createdAt: new Date(),
+        updatedAt: new Date()
       }
     ];
 
@@ -136,19 +461,19 @@ class MemStorage {
     const signals = [
       {
         id: randomUUID(),
-        contactId: contacts[1].id,
+        contactId: contacts[1].id, // Marina Santos
         accountId: accounts[0].id,
         type: "hiring",
-        description: "Nova contratação na Tech Corp - Marina Santos como Diretora de TI",
+        description: "Nova contratação na Tech Corp - Marina Santos como VP de TI",
         source: "LinkedIn",
         priority: "high",
         isProcessed: false,
-        metadata: { previousRole: "Manager", department: "TI" },
+        metadata: { previousRole: "Director", department: "TI" },
         createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000)
       },
       {
         id: randomUUID(),
-        contactId: contacts[2].id,
+        contactId: contacts[3].id, // Carlos Lima
         accountId: accounts[1].id,
         type: "promotion",
         description: "Carlos Lima promovido a VP na Inovare Ltd",
@@ -157,6 +482,102 @@ class MemStorage {
         isProcessed: false,
         metadata: { previousRole: "Manager", newRole: "VP" },
         createdAt: new Date(Date.now() - 4 * 60 * 60 * 1000)
+      },
+      {
+        id: randomUUID(),
+        contactId: contacts[6].id, // Fernanda Rodrigues
+        accountId: accounts[3].id,
+        type: "content_engagement",
+        description: "Fernanda Rodrigues compartilhou artigo sobre automação industrial",
+        source: "LinkedIn",
+        priority: "medium",
+        isProcessed: false,
+        metadata: { contentType: "article", topic: "automação industrial" },
+        createdAt: new Date(Date.now() - 6 * 60 * 60 * 1000)
+      },
+      {
+        id: randomUUID(),
+        contactId: contacts[8].id, // Dra. Juliana Carvalho
+        accountId: accounts[4].id,
+        type: "funding",
+        description: "HealthTech Solutions recebeu nova rodada de investimento de R$ 50M",
+        source: "TechCrunch",
+        priority: "high",
+        isProcessed: false,
+        metadata: { amount: "R$ 50M", round: "Series B" },
+        createdAt: new Date(Date.now() - 8 * 60 * 60 * 1000)
+      },
+      {
+        id: randomUUID(),
+        contactId: contacts[11].id, // Prof. Gabriel Martins
+        accountId: accounts[5].id,
+        type: "partnership",
+        description: "EduTech Brasil anuncia parceria com Microsoft para educação",
+        source: "Press Release",
+        priority: "high",
+        isProcessed: false,
+        metadata: { partner: "Microsoft", area: "educação" },
+        createdAt: new Date(Date.now() - 12 * 60 * 60 * 1000)
+      },
+      {
+        id: randomUUID(),
+        contactId: contacts[12].id, // Lucia Mendes
+        accountId: accounts[6].id,
+        type: "expansion",
+        description: "RetailPlus abre 50 novas lojas no interior de São Paulo",
+        source: "Valor Econômico",
+        priority: "medium",
+        isProcessed: false,
+        metadata: { newStores: 50, region: "Interior SP" },
+        createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000)
+      },
+      {
+        id: randomUUID(),
+        contactId: contacts[14].id, // Carla Souza
+        accountId: accounts[7].id,
+        type: "award",
+        description: "Carla Souza recebeu prêmio de Executiva do Ano em Sustentabilidade",
+        source: "LinkedIn",
+        priority: "medium",
+        isProcessed: false,
+        metadata: { award: "Executiva do Ano", category: "Sustentabilidade" },
+        createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)
+      },
+      {
+        id: randomUUID(),
+        contactId: contacts[5].id, // Pedro Fernandes
+        accountId: accounts[2].id,
+        type: "product_launch",
+        description: "StartupXYZ lança nova plataforma de pagamentos instantâneos",
+        source: "TechCrunch",
+        priority: "high",
+        isProcessed: false,
+        metadata: { product: "pagamentos instantâneos", launch_date: new Date().toISOString() },
+        createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000)
+      },
+      {
+        id: randomUUID(),
+        contactId: contacts[2].id, // Ricardo Oliveira
+        accountId: accounts[0].id,
+        type: "speaking",
+        description: "Ricardo Oliveira será palestrante no maior evento de produto do Brasil",
+        source: "Event Website",
+        priority: "medium",
+        isProcessed: false,
+        metadata: { event: "Product Conference 2025", role: "keynote speaker" },
+        createdAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000)
+      },
+      {
+        id: randomUUID(),
+        contactId: contacts[9].id, // Marcos Pereira
+        accountId: accounts[4].id,
+        type: "certification",
+        description: "Marcos Pereira obteve certificação AWS Solutions Architect",
+        source: "LinkedIn",
+        priority: "low",
+        isProcessed: false,
+        metadata: { certification: "AWS Solutions Architect", provider: "Amazon" },
+        createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000)
       }
     ];
 
@@ -266,7 +687,7 @@ class MemStorage {
       {
         id: randomUUID(),
         eventId: events[0].id,
-        contactId: contacts[0].id,
+        contactId: contacts[0].id, // João Silva
         status: "confirmed",
         invitedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000),
         respondedAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000),
@@ -276,41 +697,165 @@ class MemStorage {
       {
         id: randomUUID(),
         eventId: events[0].id,
-        contactId: contacts[1].id,
+        contactId: contacts[1].id, // Marina Santos
         status: "pending",
         invitedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
         respondedAt: null,
         notes: null
       },
+      // Summit de Transformação Digital - Fernanda Rodrigues
+      {
+        id: randomUUID(),
+        eventId: events[0].id,
+        contactId: contacts[6].id, // Fernanda Rodrigues
+        status: "confirmed",
+        invitedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+        respondedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+        notes: "Foco em automação industrial"
+      },
+      // Summit de Transformação Digital - Lucia Mendes
+      {
+        id: randomUUID(),
+        eventId: events[0].id,
+        contactId: contacts[12].id, // Lucia Mendes
+        status: "confirmed",
+        invitedAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000),
+        respondedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+        notes: "Interesse em retail tech"
+      },
+
       // Workshop IA - Carlos Lima
       {
         id: randomUUID(),
         eventId: events[1].id,
-        contactId: contacts[2].id,
+        contactId: contacts[3].id, // Carlos Lima
         status: "confirmed",
         invitedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
         respondedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
         notes: "Quer apresentar um case da empresa"
       },
+      // Workshop IA - Ricardo Oliveira
+      {
+        id: randomUUID(),
+        eventId: events[1].id,
+        contactId: contacts[2].id, // Ricardo Oliveira
+        status: "confirmed",
+        invitedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+        respondedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+        notes: "Especialista em produto com IA"
+      },
+      // Workshop IA - Marcos Pereira
+      {
+        id: randomUUID(),
+        eventId: events[1].id,
+        contactId: contacts[9].id, // Marcos Pereira
+        status: "pending",
+        invitedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+        respondedAt: null,
+        notes: null
+      },
+
       // Meetup Startups - João Silva
       {
         id: randomUUID(),
         eventId: events[2].id,
-        contactId: contacts[0].id,
+        contactId: contacts[0].id, // João Silva
         status: "declined",
         invitedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
         respondedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
         notes: "Conflito de agenda"
       },
+      // Meetup Startups - Pedro Fernandes
+      {
+        id: randomUUID(),
+        eventId: events[2].id,
+        contactId: contacts[5].id, // Pedro Fernandes
+        status: "confirmed",
+        invitedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+        respondedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+        notes: "CEO de startup, networking essencial"
+      },
+      // Meetup Startups - Ana Costa
+      {
+        id: randomUUID(),
+        eventId: events[2].id,
+        contactId: contacts[4].id, // Ana Costa
+        status: "confirmed",
+        invitedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+        respondedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+        notes: "Interesse em consultoria para startups"
+      },
+
+      // DevOps Conference - Roberto Alves
+      {
+        id: randomUUID(),
+        eventId: events[3].id,
+        contactId: contacts[7].id, // Roberto Alves
+        status: "pending",
+        invitedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+        respondedAt: null,
+        notes: null
+      },
+      // DevOps Conference - Bruno Nascimento
+      {
+        id: randomUUID(),
+        eventId: events[3].id,
+        contactId: contacts[13].id, // Bruno Nascimento
+        status: "pending",
+        invitedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+        respondedAt: null,
+        notes: null
+      },
+      // DevOps Conference - Eduardo Santos
+      {
+        id: randomUUID(),
+        eventId: events[3].id,
+        contactId: contacts[15].id, // Eduardo Santos
+        status: "pending",
+        invitedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+        respondedAt: null,
+        notes: null
+      },
+
       // Webinar LGPD - Marina Santos
       {
         id: randomUUID(),
         eventId: events[4].id,
-        contactId: contacts[1].id,
+        contactId: contacts[1].id, // Marina Santos
         status: "attended",
         invitedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000),
         respondedAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000),
         notes: "Participou ativamente do Q&A"
+      },
+      // Webinar LGPD - Dra. Juliana Carvalho
+      {
+        id: randomUUID(),
+        eventId: events[4].id,
+        contactId: contacts[8].id, // Dra. Juliana Carvalho
+        status: "attended",
+        invitedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000),
+        respondedAt: new Date(Date.now() - 13 * 24 * 60 * 60 * 1000),
+        notes: "Foco em compliance médico"
+      },
+      // Webinar LGPD - Prof. Gabriel Martins
+      {
+        id: randomUUID(),
+        eventId: events[4].id,
+        contactId: contacts[10].id, // Prof. Gabriel Martins
+        status: "attended",
+        invitedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000),
+        respondedAt: new Date(Date.now() - 13 * 24 * 60 * 60 * 1000),
+        notes: "Interesse em LGPD para setor educacional"
+      },
+      // Webinar LGPD - Carla Souza
+      {
+        id: randomUUID(),
+        eventId: events[4].id,
+        contactId: contacts[14].id, // Carla Souza
+        status: "attended",
+        invitedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000),
+        respondedAt: new Date(Date.now() - 13 * 24 * 60 * 60 * 1000),
+        notes: "Compliance ESG e sustentabilidade"
       }
     ];
 
@@ -406,23 +951,201 @@ class MemStorage {
     const contact = await this.getContact(id);
     if (!contact) return undefined;
 
-    // Simple mock details for API
+    // Generate detailed mock data based on contact information
+    const generateCareerHistory = (contact) => {
+      const currentCompany = contact.account?.name || "Empresa Atual";
+      const previousCompanies = [
+        "Microsoft Brasil", "Google", "Amazon", "IBM", "Oracle", "Salesforce",
+        "SAP", "Accenture", "Deloitte", "PwC", "EY", "KPMG", "McKinsey",
+        "Stone", "Nubank", "PagSeguro", "XP Inc", "BTG Pactual"
+      ];
+      
+      const history = [];
+      const currentYear = new Date().getFullYear();
+      let yearOffset = 0;
+      
+      // Current position
+      history.push({
+        company: currentCompany,
+        position: `${contact.seniority} de ${contact.department}`,
+        startDate: new Date(currentYear - 2, 0, 1).toISOString(),
+        endDate: null,
+        duration: "2 anos",
+        description: `Responsável pela estratégia e execução de ${contact.department.toLowerCase()} na ${currentCompany}`,
+        isCurrent: true
+      });
+      
+      // Previous positions (2-4 positions)
+      const numPrevious = Math.floor(Math.random() * 3) + 2;
+      yearOffset = 2;
+      
+      for (let i = 0; i < numPrevious; i++) {
+        const duration = Math.floor(Math.random() * 3) + 1;
+        const prevCompany = previousCompanies[Math.floor(Math.random() * previousCompanies.length)];
+        const prevSeniorities = ["Analyst", "Senior Analyst", "Manager", "Senior Manager"];
+        const prevSeniority = prevSeniorities[Math.min(i + 1, prevSeniorities.length - 1)];
+        
+        history.push({
+          company: prevCompany,
+          position: `${prevSeniority} de ${contact.department}`,
+          startDate: new Date(currentYear - yearOffset - duration, 0, 1).toISOString(),
+          endDate: new Date(currentYear - yearOffset, 0, 1).toISOString(),
+          duration: `${duration} ${duration === 1 ? 'ano' : 'anos'}`,
+          description: `Atuação em projetos estratégicos de ${contact.department.toLowerCase()}`,
+          isCurrent: false
+        });
+        
+        yearOffset += duration;
+      }
+      
+      return history;
+    };
+
+    const generateEducation = (contact) => {
+      const universities = [
+        "USP", "UNICAMP", "UNESP", "FGV", "Insper", "PUC-SP", "Mackenzie",
+        "UFMG", "UFRJ", "UFPR", "UFSC", "UnB", "UFC", "UFPE"
+      ];
+      
+      const courses = {
+        "TI": ["Ciência da Computação", "Engenharia de Software", "Sistemas de Informação"],
+        "Marketing": ["Administração", "Marketing", "Comunicação Social"],
+        "CEO": ["Administração", "Engenharia", "Economia"],
+        "Operações": ["Engenharia Industrial", "Administração", "Engenharia de Produção"],
+        "Medicina": ["Medicina", "Biomedicina", "Enfermagem"],
+        "Produto": ["Design", "Engenharia", "Administração"],
+        "Acadêmico": ["Pedagogia", "Educação", "Psicologia"],
+        "Comercial": ["Administração", "Marketing", "Vendas"],
+        "Sustentabilidade": ["Engenharia Ambiental", "Biologia", "Administração"],
+        "Engenharia": ["Engenharia Elétrica", "Engenharia Mecânica", "Engenharia Civil"],
+        "Estratégia": ["Administração", "Economia", "Engenharia"]
+      };
+      
+      const education = [];
+      const currentYear = new Date().getFullYear();
+      
+      // Graduation
+      const university = universities[Math.floor(Math.random() * universities.length)];
+      const coursesForDept = courses[contact.department] || ["Administração"];
+      const course = coursesForDept[Math.floor(Math.random() * coursesForDept.length)];
+      
+      education.push({
+        institution: university,
+        degree: "Bacharelado",
+        field: course,
+        startYear: currentYear - 20,
+        endYear: currentYear - 16,
+        description: `Graduação em ${course}`
+      });
+      
+      // MBA/Pós (for senior positions)
+      if (contact.seniority === "VP" || contact.seniority === "Director" || contact.seniority === "C-Level") {
+        education.push({
+          institution: "FGV",
+          degree: "MBA",
+          field: "Gestão Estratégica",
+          startYear: currentYear - 8,
+          endYear: currentYear - 6,
+          description: "MBA em Gestão Estratégica e Liderança"
+        });
+      }
+      
+      return education;
+    };
+
+    const generateSocialActivity = (contact) => {
+      const activities = [
+        "Participou do Summit de Transformação Digital 2024",
+        "Palestrante no evento Tech Leaders São Paulo",
+        "Artigo publicado: 'O Futuro da Transformação Digital'",
+        "Participação no painel sobre inovação tecnológica",
+        "Workshop sobre liderança em tempos de mudança",
+        "Certificação em Agile Leadership",
+        "Menção em ranking dos profissionais mais influentes do setor"
+      ];
+      
+      const recentActivities = [];
+      const numActivities = Math.floor(Math.random() * 4) + 2;
+      
+      for (let i = 0; i < numActivities; i++) {
+        const activity = activities[Math.floor(Math.random() * activities.length)];
+        recentActivities.push({
+          date: new Date(Date.now() - Math.random() * 365 * 24 * 60 * 60 * 1000).toISOString(),
+          content: activity,
+          platform: "LinkedIn",
+          engagement: Math.floor(Math.random() * 100) + 20
+        });
+      }
+      
+      return {
+        linkedin: recentActivities.sort((a, b) => new Date(b.date) - new Date(a.date))
+      };
+    };
+
+    const generateProfile = (contact) => {
+      const skillsByDepartment = {
+        "TI": ["Cloud Computing", "DevOps", "Arquitetura de Software", "Gestão de Equipes", "Transformação Digital"],
+        "Marketing": ["Marketing Digital", "Growth Hacking", "Analytics", "Branding", "Customer Experience"],
+        "CEO": ["Liderança Estratégica", "Gestão de Negócios", "Fusões e Aquisições", "Visão de Mercado"],
+        "Operações": ["Lean Manufacturing", "Six Sigma", "Gestão de Processos", "Supply Chain", "Qualidade"],
+        "Medicina": ["Telemedicina", "Gestão Hospitalar", "Pesquisa Clínica", "Saúde Digital"],
+        "Produto": ["Product Management", "UX/UI Design", "Data Analytics", "Metodologias Ágeis"],
+        "Acadêmico": ["Pedagogia Digital", "Gestão Educacional", "Pesquisa Acadêmica", "E-learning"],
+        "Comercial": ["Vendas Consultivas", "Gestão de Clientes", "Negociação", "CRM", "Business Development"],
+        "Sustentabilidade": ["Energia Renovável", "ESG", "Sustentabilidade Corporativa", "Green Technologies"],
+        "Engenharia": ["Gestão de Projetos", "Inovação Tecnológica", "Sustentabilidade", "Automação"],
+        "Estratégia": ["Planejamento Estratégico", "Business Intelligence", "Consultoria", "Transformação Organizacional"]
+      };
+
+      const bios = {
+        "VP": `${contact.seniority} de ${contact.department} com mais de 15 anos de experiência no setor. Especialista em transformação digital e liderança de equipes de alto desempenho.`,
+        "Director": `${contact.seniority} de ${contact.department} com sólida experiência em gestão estratégica e inovação. Responsável por liderar iniciativas de crescimento e modernização.`,
+        "C-Level": `Executivo sênior com ampla experiência em liderança empresarial e desenvolvimento de negócios. Visionário em estratégias de mercado e inovação.`,
+        "Manager": `Gestor experiente em ${contact.department} com foco em resultados e desenvolvimento de equipes. Especialista em processos e otimização operacional.`,
+        "Senior Manager": `Líder sênior com expertise em ${contact.department} e gestão de projetos complexos. Reconhecido pela capacidade de entregar resultados excepcionais.`
+      };
+
+      return {
+        bio: bios[contact.seniority] || `Profissional experiente em ${contact.department} com foco em inovação e resultados.`,
+        skills: skillsByDepartment[contact.department] || ["Gestão", "Liderança", "Estratégia"],
+        languages: ["Português", "Inglês", "Espanhol"].slice(0, Math.floor(Math.random() * 2) + 2),
+        location: "São Paulo, Brasil"
+      };
+    };
+
+    const timeInCurrentRole = () => {
+      const months = Math.floor(Math.random() * 24) + 6;
+      const years = Math.floor(months / 12);
+      const remainingMonths = months % 12;
+      
+      if (years > 0) {
+        return remainingMonths > 0 ? `${years} ano${years > 1 ? 's' : ''} e ${remainingMonths} mese${remainingMonths > 1 ? 's' : ''}` : `${years} ano${years > 1 ? 's' : ''}`;
+      }
+      return `${months} mese${months > 1 ? 's' : ''}`;
+    };
+
+    const timeInCompany = () => {
+      const months = Math.floor(Math.random() * 60) + 12;
+      const years = Math.floor(months / 12);
+      const remainingMonths = months % 12;
+      
+      if (years > 0) {
+        return remainingMonths > 0 ? `${years} ano${years > 1 ? 's' : ''} e ${remainingMonths} mese${remainingMonths > 1 ? 's' : ''}` : `${years} ano${years > 1 ? 's' : ''}`;
+      }
+      return `${months} mese${months > 1 ? 's' : ''}`;
+    };
+
     return {
       ...contact,
-      careerHistory: [],
-      education: [],
+      careerHistory: generateCareerHistory(contact),
+      education: generateEducation(contact),
       currentJob: {
-        timeInCurrentRole: "N/A",
-        timeInCompany: "N/A",
-        department: contact.department || "N/A"
+        timeInCurrentRole: timeInCurrentRole(),
+        timeInCompany: timeInCompany(),
+        department: contact.department
       },
-      socialActivity: { linkedin: [] },
-      profile: {
-        bio: "Professional profile information not available.",
-        skills: [],
-        languages: ["Português"],
-        location: "Brasil"
-      }
+      socialActivity: generateSocialActivity(contact),
+      profile: generateProfile(contact)
     };
   }
 
