@@ -18,8 +18,9 @@
       "src": "/api/(.*)",
       "dest": "/api/index.js"
     },
+    { "handle": "filesystem" },
     {
-      "src": "/(.*)",
+      "src": "/.*",
       "dest": "/index.html"
     }
   ],
