@@ -1,0 +1,204 @@
+import express from 'express';
+import cors from 'cors';
+import { storage } from './storage.js';
+import { SignalSimulator } from './signal-simulator.js';
+
+// Initialize storage and simulator
+const store = storage;
+const simulator = new SignalSimulator(store);
+
+const app = express();
+
+app.use(cors({
+  origin: process.env.NODE_ENV === 'production' 
+    ? ['https://your-domain.vercel.app'] 
+    : ['http://localhost:3000'],
+  credentials: true
+}));
+
+app.use(express.json());
+
+// Health check
+app.get('/', (req, res) => {
+  res.json({ message: 'API is running' });
+});
+
+// Accounts routes
+app.get('/api/accounts', async (req, res) => {
+  try {
+    const { icp, status, search } = req.query;
+    const accounts = await store.getAccounts({ icp, status, search });
+    res.json(accounts);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.get('/api/accounts/:id', async (req, res) => {
+  try {
+    const account = await store.getAccountWithContacts(req.params.id);
+    if (!account) {
+      return res.status(404).json({ error: 'Account not found' });
+    }
+    res.json(account);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.post('/api/accounts', async (req, res) => {
+  try {
+    const account = await store.createAccount(req.body);
+    res.status(201).json(account);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Contacts routes
+app.get('/api/contacts', async (req, res) => {
+  try {
+    const { accountId, search } = req.query;
+    const contacts = await store.getContacts(accountId, search);
+    res.json(contacts);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.get('/api/contacts/:id', async (req, res) => {
+  try {
+    const contact = await store.getContact(req.params.id);
+    if (!contact) {
+      return res.status(404).json({ error: 'Contact not found' });
+    }
+    res.json(contact);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.get('/api/contacts/:id/details', async (req, res) => {
+  try {
+    const contactDetails = await store.getContactDetails(req.params.id);
+    if (!contactDetails) {
+      return res.status(404).json({ error: 'Contact not found' });
+    }
+    res.json(contactDetails);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.post('/api/contacts', async (req, res) => {
+  try {
+    const duplicates = await store.findDuplicateContacts(req.body);
+    if (duplicates.length > 0) {
+      return res.status(409).json({ 
+        error: 'Duplicate contact found',
+        duplicates 
+      });
+    }
+    
+    const contact = await store.createContact(req.body);
+    res.status(201).json(contact);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Signals routes
+app.get('/api/signals', async (req, res) => {
+  try {
+    const { contactId, accountId, type, priority } = req.query;
+    const signals = await store.getSignals({ contactId, accountId, type, priority });
+    res.json(signals);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.post('/api/signals', async (req, res) => {
+  try {
+    const signal = await store.createSignal(req.body);
+    res.status(201).json(signal);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.patch('/api/signals/:id', async (req, res) => {
+  try {
+    const signal = await store.updateSignal(req.params.id, req.body);
+    res.json(signal);
+  } catch (error) {
+    if (error.message === 'Signal not found') {
+      res.status(404).json({ error: error.message });
+    } else {
+      res.status(500).json({ error: error.message });
+    }
+  }
+});
+
+// Signal simulation routes
+app.post('/api/signals/simulation/start', async (req, res) => {
+  try {
+    const { interval = 10 } = req.body;
+    const result = simulator.start(interval);
+    res.json(result);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.post('/api/signals/simulation/stop', async (req, res) => {
+  try {
+    const result = simulator.stop();
+    res.json(result);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.get('/api/signals/simulation/status', async (req, res) => {
+  try {
+    const status = simulator.getStatus();
+    res.json(status);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Events routes (basic)
+app.get('/api/events', async (req, res) => {
+  try {
+    const { status, type } = req.query;
+    const events = await store.getEvents({ status, type });
+    res.json(events);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Templates routes (basic)
+app.get('/api/templates', async (req, res) => {
+  try {
+    const templates = await store.getTemplates();
+    res.json(templates);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Automation sequences routes (basic)
+app.get('/api/automation-sequences', async (req, res) => {
+  try {
+    const sequences = await store.getAutomationSequences();
+    res.json(sequences);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Export for Vercel
+export default app;
