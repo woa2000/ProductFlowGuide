@@ -11,7 +11,7 @@ const app = express();
 
 app.use(cors({
   origin: process.env.NODE_ENV === 'production' 
-    ? ['https://your-domain.vercel.app'] 
+    ? ['https://fcom-ml.vercel.app'] 
     : ['http://localhost:3000'],
   credentials: true
 }));
@@ -195,6 +195,36 @@ app.get('/api/automation-sequences', async (req, res) => {
   try {
     const sequences = await store.getAutomationSequences();
     res.json(sequences);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Dashboard stats route
+app.get('/api/dashboard/stats', async (req, res) => {
+  try {
+    const accounts = await store.getAccounts();
+    const contacts = await store.getContacts();
+    const signals = await store.getSignals();
+    const events = await store.getEvents();
+
+    const stats = {
+      roi: 425,
+      roiChange: 12,
+      nps: 8.7,
+      npsChange: 0.3,
+      engagement: 73,
+      engagementChange: 5,
+      timeToD1: "2.1h",
+      timeToD1Change: -15,
+      totalAccounts: accounts.length,
+      activeAccounts: accounts.filter(a => a.status === "active").length,
+      totalContacts: contacts.length,
+      recentSignals: signals.slice(0, 10),
+      activeEvents: events.filter(e => e.status === "active"),
+    };
+
+    res.json(stats);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
